@@ -55,6 +55,24 @@ public struct NativeCodec: ImageCodec {
         }
     }
 
+    /// Measured peaks for one image in a release build: JPEG about 10 and lossless PNG about 13 bytes per
+    /// source pixel, within one budget unit. The palette search scores each trial with SSIMULACRA2 at about
+    /// 152 bytes per output pixel, so it reserves this many more units per output pixel (~170 B/px in all).
+    static let paletteUnitsPerOutputPixel = 5
+
+    public func pixelCost(of info: ImageInfo, transform: TransformPlan, encode: EncodePlan) -> Int {
+        let source = info.pixelCount
+        guard EncodePath.usesPalette(encode) else { return source }
+        let (width, height) = Resize.targetSize(
+            transform.resizeRule, width: info.pixelWidth, height: info.pixelHeight)
+            ?? (info.pixelWidth, info.pixelHeight)
+        // Saturate: the Queue caps any cost at the budget, and a hostile header must not trap.
+        let output = width.multipliedReportingOverflow(by: height)
+        let extra = output.partialValue.multipliedReportingOverflow(by: Self.paletteUnitsPerOutputPixel)
+        let total = source.addingReportingOverflow(extra.partialValue)
+        return output.overflow || extra.overflow || total.overflow ? .max : total.partialValue
+    }
+
     /// The real native encoders, one per §7.4 cell.
     static func encode(_ path: EncodePath, _ image: DecodedImage, _ plan: EncodePlan) throws(CodecError) -> EncodedImage {
         switch path {

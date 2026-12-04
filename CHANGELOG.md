@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Cancel now stops a folder scan that is in progress. Before, the scan read the whole folder before it stopped.
 - An internal error in the PNG optimizer no longer quits the app. The app saves the image with the standard macOS PNG encoder instead.
+- Lossy PNG output no longer uses several times the planned memory. Fewer large PNGs are processed at the same time, so memory stays within the limit.
 
 ## [1.1.0] - 2026-10-29
 

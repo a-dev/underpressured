@@ -34,7 +34,7 @@ public struct StageGate: Sendable {
         try await enter(stage)
     }
 
-    /// Call once before decoding with the pixel count. Wait for budget capacity. Throw after cancellation.
+    /// Call once before decoding with the codec's pixel cost. Wait for budget capacity. Throw after cancellation.
     /// Release the reservation when the Item finishes.
     public func reservePixels(_ pixels: Int) async throws(CancellationError) {
         try await reservePixels(pixels)
@@ -51,7 +51,7 @@ public actor Queue {
     private let pipeline: ItemPipeline
     /// Items running at once: the performance-core count in the app (§7.7).
     public let parallelism: Int
-    /// Limits decoded pixels in flight. An image above the budget runs alone.
+    /// Limits pixel-budget units in flight; each Item reserves its codec's `pixelCost`. An Item above the budget runs alone.
     public let pixelBudget: Int
     /// Allows about 3.6 GB at the measured peak of 30 bytes per source pixel.
     /// Fits ten 12 MP photos or two 48 MP images.

@@ -12,6 +12,15 @@ public protocol ImageCodec: Sendable {
     func decode(_ data: Data) async throws(CodecError) -> Image
     func transform(_ image: Image, _ plan: TransformPlan) async throws(CodecError) -> Image
     func encode(_ image: Image, _ plan: EncodePlan) async throws(CodecError) -> EncodedImage
+    /// Pixel-budget units the Item reserves before decoding. One unit allows about 30 bytes of peak memory.
+    /// The default is the source pixel count. An engine whose stages need more memory per pixel reports more.
+    func pixelCost(of info: ImageInfo, transform: TransformPlan, encode: EncodePlan) -> Int
+}
+
+extension ImageCodec {
+    public func pixelCost(of info: ImageInfo, transform: TransformPlan, encode: EncodePlan) -> Int {
+        info.pixelCount
+    }
 }
 
 public struct EncodedImage: Sendable, Hashable {
