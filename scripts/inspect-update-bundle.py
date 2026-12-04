@@ -120,7 +120,7 @@ def inspect(mode: str, app: Path):
     framework_info_path = next((candidate for candidate in candidates if candidate.is_file()), None)
     ensure(framework_info_path is not None, "Cannot find Sparkle.framework Info.plist")
     framework_info = read_plist(framework_info_path)
-    ensure(framework_info.get("CFBundleShortVersionString") == "2.10.0", "Embedded Sparkle.framework version must be 2.10.0")
+    ensure(framework_info.get("CFBundleShortVersionString") == "2.10.1", "Embedded Sparkle.framework version must be 2.10.1")
     ensure(all(helpers[name] for name in helpers), "Sparkle framework is missing expected helpers: " + ", ".join(name for name, values in helpers.items() if not values))
     app_linked_sparkle = [binary for binary in app_executables if binary in linked_sparkle]
     ensure(app_linked_sparkle, "No app executable or debug dylib in Contents/MacOS links Sparkle.framework/Sparkle")

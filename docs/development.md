@@ -15,7 +15,7 @@ Run the `Underpressured` scheme. The first dependency build downloads the pinned
 
 | Target | Distribution | Updates |
 | --- | --- | --- |
-| `Underpressured` | Direct download | Sparkle 2.10.0 |
+| `Underpressured` | Direct download | Sparkle 2.10.1 |
 | `UnderpressuredUpdaterFree` | App Sandbox | No Sparkle, no helpers, no update settings, no `DIRECT_DISTRIBUTION` code |
 
 The two targets use the same app sources and package products.

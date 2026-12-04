@@ -137,10 +137,10 @@ def prerequisites(a, build):
     sparkle_pins = [p for p in pins if p.get('identity') == 'sparkle']
     require(len(sparkle_pins) == 1, 'resolved package must contain exactly one Sparkle pin')
     pin = sparkle_pins[0]
-    require(pin['state']['version'] == '2.10.0', 'review pipeline before changing Sparkle pin')
+    require(pin['state']['version'] == '2.10.1', 'review pipeline before changing Sparkle pin')
     # Binary package layout is verified against the resolved package version.
     candidates = list(a.sparkle_bin.parent.glob('Sparkle.xcframework/**/Resources/Info.plist'))
-    require(any(plistlib.loads(p.read_bytes()).get('CFBundleShortVersionString') == '2.10.0' for p in candidates), 'Sparkle tools package must be version 2.10.0')
+    require(any(plistlib.loads(p.read_bytes()).get('CFBundleShortVersionString') == '2.10.1' for p in candidates), 'Sparkle tools package must be version 2.10.1')
     for name in ('sign_update', 'generate_appcast'):
         require(os.access(a.sparkle_bin / name, os.X_OK), f'missing Sparkle {name}')
     require(a.key_file.is_file() and not a.key_file.is_symlink(), 'private key must be a regular external file')

@@ -52,7 +52,7 @@ For a real release, remove `--dry-run` and add `--acknowledgements-reviewed`. Wi
 - the Developer ID identity
 - a `notarytool` Keychain profile
 - a private key that matches the public key
-- the Sparkle 2.10.0 tools. Xcode puts them in `DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin`. For a different location, use `--sparkle-bin`.
+- the Sparkle 2.10.1 tools. Xcode puts them in `DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin`. For a different location, use `--sparkle-bin`.
 
 The script does these steps:
 

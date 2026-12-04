@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The file list shows a preview of each optimized image. Waiting, processing, skipped and failed files show a status icon instead. If an output file was moved or deleted, an icon tells you the file is no longer available. To turn previews off, go to Settings > General > File List.
+- Settings > Notifications has an option to bounce the Dock icon once when processing finishes. It is off by default, and it works whether or not notifications are on. macOS bounces the icon only when Underpressured is in the background.
+- Settings > Notifications has an option to notify only when Underpressured is in the background. It is on by default, which keeps the current behavior. Turn it off to get a notification even when the app is in front.
+
 ### Fixed
 
 - Cancel now stops a folder scan that is in progress. Before, the scan read the whole folder before it stopped.

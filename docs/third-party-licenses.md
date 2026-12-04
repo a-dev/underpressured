@@ -8,11 +8,11 @@ When a dependency pin or the linked dependencies change, update this file and `A
 
 | Component | Pin location | Bundled notices |
 | --- | --- | --- |
-| Sparkle 2.10.0 | Xcode `Package.resolved`, revision `eef1a539a373c1f1a320624b1130fc5de7b2e100` | Full Sparkle license, external notices, and vendored Ed25519 license |
-| jpegli | `scripts/build-deps.sh`, commit `031a0077f5799a6041004267fc12b956c1f52a20` | jpegli BSD 3-Clause, Highway license with Apache/BSD/CC0 texts, and Little CMS MIT |
+| Sparkle 2.10.1 | Xcode `Package.resolved`, revision `ab7d71291238df6e0492143b120c9b696a35f603` | Full Sparkle license, external notices, and vendored Ed25519 license |
+| jpegli | `scripts/build-deps.sh`, commit `c7d342c25d3587ac0110c915989ad94f414b6c8d` | jpegli BSD 3-Clause, Highway license with Apache/BSD/CC0 texts, and Little CMS MIT |
 | Rust codecs | `rust/up-codecs/Cargo.lock` for `aarch64-apple-darwin` | Exact source licenses listed below and vendored libdeflate MIT |
 
-The pinned Sparkle package declares the binary artifact SHA-256 `17e28312b8e18ab7cdbbe09a6fb28cc55a5479ec6c371dbc07cdecd2a14fd959`. The Sparkle framework and helpers come from that artifact. The full Sparkle license keeps the notices for bsdiff, sais-lite, Ed25519, and `SUSignatureVerifier.m`.
+The pinned Sparkle package declares the binary artifact SHA-256 `4c2e48a3e50ebcc2c88a58a4c7264a1a99c3c31857ce754357afb9cdb323022a`. The Sparkle framework and helpers come from that artifact. The full Sparkle license keeps the notices for bsdiff, sais-lite, Ed25519, and `SUSignatureVerifier.m`.
 
 ## Rust dependencies
 
