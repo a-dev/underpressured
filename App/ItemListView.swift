@@ -182,7 +182,8 @@ private struct ItemRowView: View {
     }
 
     var body: some View {
-        HStack(alignment: showsPreview ? .center : .firstTextBaseline, spacing: 12) {
+        // Top alignment puts the slot's status symbol on the file-name line.
+        HStack(alignment: showsPreview ? .top : .firstTextBaseline, spacing: 12) {
             if showsPreview {
                 RowLeadingSlot(status: row.status, previewURL: row.previewURL)
             }
@@ -232,7 +233,8 @@ private struct ItemRowView: View {
     }
 }
 
-/// The fixed 44 pt slot before the file name: a status symbol, or the optimized output's thumbnail.
+/// The fixed slot before the file name: a status symbol on the name's line, or the optimized output's thumbnail.
+/// The slot overhangs the row's vertical insets, so a thumbnail does not make the row taller than its text.
 /// Decorative: the row's accessibility label already states the status.
 private struct RowLeadingSlot: View {
     let status: RowStatus
@@ -241,11 +243,17 @@ private struct RowLeadingSlot: View {
     @State private var thumbnail: NSImage?
     @State private var loadedURL: URL?
 
-    private static let side: CGFloat = 44
+    private static let width: CGFloat = 44
+    private static let height: CGFloat = 40
+    /// How far the slot extends into the row's top and bottom insets.
+    private static let overhang: CGFloat = 4
 
     var body: some View {
-        content
-            .frame(width: Self.side, height: Self.side)
+        // Color.clear keeps the slot in the layout while the thumbnail loads. An empty
+        // `content` would otherwise drop the frame and the task, so loading would never start.
+        ZStack(alignment: .top) { Color.clear; content }
+            .frame(width: Self.width, height: Self.height)
+            .padding(.vertical, -Self.overhang)
             .accessibilityHidden(true)
             .task(id: previewURL) {
                 thumbnail = nil
@@ -264,18 +272,19 @@ private struct RowLeadingSlot: View {
             if reduceMotion {
                 symbol("ellipsis.circle", .secondary)
             } else {
-                ProgressView().controlSize(.small)
+                onNameLine(ProgressView().controlSize(.mini))
             }
         case .failed:
             symbol("exclamationmark.triangle", .orange)
         case .skipped, .cancelled:
-            symbol("circle.fill", .gray)
+            onNameLine(Image(systemName: "circle.fill").font(.system(size: 6)).foregroundStyle(.tertiary))
         case .optimized:
             if let thumbnail {
                 Image(nsImage: thumbnail)
                     .resizable()
                     .aspectRatio(contentMode: .fit)
                     .clipShape(RoundedRectangle(cornerRadius: 4))
+                    .frame(maxHeight: .infinity)
             } else if loadedURL != nil || previewURL == nil {
                 symbol("info.circle", .gray)
                     .help(Text("File no longer available",
@@ -285,7 +294,15 @@ private struct RowLeadingSlot: View {
     }
 
     private func symbol(_ name: String, _ style: some ShapeStyle) -> some View {
-        Image(systemName: name).font(.title3).foregroundStyle(style)
+        onNameLine(Image(systemName: name).font(.callout).foregroundStyle(style))
+    }
+
+    /// Centers `view` on the first line of the file name: a hidden space in the name's font
+    /// has that line's height, and the top padding cancels the slot's overhang.
+    private func onNameLine(_ view: some View) -> some View {
+        Text(verbatim: " ").hidden()
+            .overlay { view }
+            .padding(.top, Self.overhang)
     }
 }
 
