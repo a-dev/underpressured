@@ -97,7 +97,7 @@ Resources:
 - Parallel work uses the performance-core count. If that is not available, it uses the active processor count.
 - The default pixel budget is 120 megapixels. Pixel reservations are first in, first out. An image larger than the budget processes alone.
 - One budget unit allows about 30 bytes of peak memory. Before decoding, Pipeline asks the `ImageCodec` port for the Item's `pixelCost`; Queue only accounts for it. The default is the source pixel count. ImageEngine adds 5 units per output pixel for the PNG palette search, because SSIMULACRA2 scoring peaks at about 152 bytes per pixel. Measured peaks: JPEG about 10, lossless PNG about 13, and palette PNG about 170 bytes per source pixel.
-- Codec work runs outside the caller's task. Cancellation stops processing between stages.
+- Codec work runs outside the caller's task, and oxipng has no cancellation API. Cancel finishes every Item that is not Writing at once. Its Pipeline task stops at the next stage boundary and publishes nothing. Queue keeps that Item's parallel slot and pixel reservation until the task returns, so the queue execution interval outlives the Run's visible end. Quit does not wait for that work.
 - If a native codec fails, ImageIO is used only if it meets the requested fidelity.
 
 ## Files

@@ -171,13 +171,20 @@ public actor Queue {
         return true
     }
 
-    /// Cancel Waiting Items immediately and Processing Items at the next stage boundary. Preserve finished Items.
+    /// Cancel Waiting Items and Processing Items immediately, except a Writing Item, which may still commit.
+    /// A cancelled Item's codec call runs to its end in the background. The Item keeps its slot and pixel
+    /// reservation until the call returns, so the queue execution interval lasts until that work drains.
+    /// Preserve finished Items.
     public func cancel() {
         while let id = waiting.popFirst() {
             work.waitingVisits += 1
             setState(.finished(.cancelled), itemID: id)
         }
         cancelRequested.formUnion(running)
+        // Once cancelRequested holds an Item, its next stage throws, so only a Writing Item can still commit.
+        for id in running where items[id]?.item.state != .processing(.writing) {
+            setState(.finished(.cancelled), itemID: id)
+        }
         // An Item waiting for pixels is at a stage boundary: it stops now.
         while let waiter = pixelWaiters.popFirst() { waiter.continuation.resume(returning: false) }
         reportIdleIfDone()

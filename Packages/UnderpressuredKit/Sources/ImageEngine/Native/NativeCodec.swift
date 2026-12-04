@@ -6,7 +6,7 @@ import UnderpressuredCore
 /// Uses ImageIO transforms and native encoders selected by `EncodePath`.
 /// Falls back to ImageIO only when it preserves the selected fidelity contract.
 /// `CodecExecutor` keeps codec calls off the main actor and cooperative threads.
-/// Calls finish before cancellation takes effect. The Queue discards cancelled results.
+/// Codec calls cannot be interrupted. After Cancel they finish in the background and the Queue discards the result.
 public struct NativeCodec: ImageCodec {
     public typealias Image = DecodedImage
     typealias Encoder = @Sendable (EncodePath, DecodedImage, EncodePlan) throws(CodecError) -> EncodedImage

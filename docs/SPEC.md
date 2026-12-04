@@ -228,7 +228,8 @@ If the sandboxed app cannot write the remembered Export folder (for example, a f
 
 ### Cancellation
 
-- Cancel applies to the full queue. Waiting items cancel immediately. A processing item stops between stages. A codec call that already started finishes first.
+- Cancel applies to the full queue. Waiting and processing items cancel immediately. An item that is writing finishes its write and keeps its result if the write commits.
+- A codec call that already started cannot be interrupted. It finishes in the background, and the app discards its result. Its memory stays counted against the pixel budget until it returns, so new work can wait for it.
 - Cancellation removes temporary files. Completed items and committed outputs stay.
 - If the app cannot remove the source after a successful conversion, the result gets a note. The committed output stays.
 
