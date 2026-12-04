@@ -100,7 +100,7 @@ struct GeneralSettingsView: View {
                 Picker("App language", selection: $developerLanguage) {
                     Text("System default").tag("system")
                     ForEach(["en", "es", "pt-BR", "de", "fr", "ar", "ja", "zh-Hans"], id: \.self) { identifier in
-                        Text(verbatim: Locale(identifier: identifier).localizedString(forIdentifier: identifier) ?? identifier)
+                        Text(verbatim: menuLanguageName(identifier))
                             .tag(identifier)
                     }
                 }
@@ -110,9 +110,8 @@ struct GeneralSettingsView: View {
                     } else {
                         UserDefaults.standard.set([developerLanguage], forKey: "AppleLanguages")
                     }
+                    AppDelegate.relaunch()
                 }
-                Text("Quit and reopen the app to apply the language change.")
-                    .foregroundStyle(.secondary)
             }
             #endif
             #if DIRECT_DISTRIBUTION
@@ -135,6 +134,16 @@ struct GeneralSettingsView: View {
             Text("Your presets will be removed and replaced with the defaults. You can't undo this.")
         }
     }
+
+    #if DEBUG
+    /// Names each language in itself. Spanish, Portuguese and French lowercase language names in
+    /// running text, but a menu item starts a line, so its first letter is capitalized.
+    private func menuLanguageName(_ identifier: String) -> String {
+        let locale = Locale(identifier: identifier)
+        let name = locale.localizedString(forIdentifier: identifier) ?? identifier
+        return name.prefix(1).uppercased(with: locale) + name.dropFirst()
+    }
+    #endif
 
     private func openNotificationSettings() {
         let settings = NSWorkspace.shared

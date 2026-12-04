@@ -11,7 +11,7 @@ To help, open a [GitHub issue](https://github.com/a-dev/underpressured/issues/ne
 | [`App/Localizable.xcstrings`](../App/Localizable.xcstrings) | App menus, Settings, and support text |
 | [`AppModel/Resources/Localizable.xcstrings`](../Packages/UnderpressuredKit/Sources/AppModel/Resources/Localizable.xcstrings) | Results, presets, and accessibility speech |
 
-The key is the English text. Each entry has a translator comment. Read the comment first. Do not change the sentinel entries `localization.app-bundle-check` and `localization.bundle-check`.
+The key is the English text. Each entry has a translator comment. Read the comment first. Do not change the sentinel entries `localization.app-bundle-check` and `localization.bundle-check`. Each value names its own language, and the localization tests check the exact value for each language.
 
 Do not translate `Underpressured`, JPEG, PNG, shortcuts, or technical identifiers. Use the macOS names for system sections in your language.
 

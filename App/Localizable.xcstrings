@@ -7,13 +7,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@، غير مستخدم عند تفعيل الوضع غير الفاقد"
+            "value" : "%@، غير مستخدم عند تفعيل «دون فقد»"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@, bei aktiviertem verlustfreiem Modus unbenutzt"
+            "value" : "%@, nicht verwendet, solange „Verlustfrei“ aktiv ist"
           }
         },
         "en" : {
@@ -37,7 +37,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ロスレス有効時は%@を使用しません"
+            "value" : "%@（ロスレスがオンのため未使用）"
           }
         },
         "pt-BR" : {
@@ -49,7 +49,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "启用无损时不使用%@"
+            "value" : "%@，启用“无损”时不使用"
           }
         }
       }
@@ -543,7 +543,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle eine Voreinstellung und den Speicherort und füge dann Dateien hinzu."
+            "value" : "Wähle eine Voreinstellung und einen Speicherort. Füge dann Dateien hinzu."
           }
         },
         "en" : {
@@ -649,7 +649,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dateien auswählen oder Bilder bzw. Ordner hierher ziehen"
+            "value" : "Dateien auswählen oder Bilder und Ordner hierher ziehen"
           }
         },
         "en" : {
@@ -767,13 +767,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Colaborar con una traducción…"
+            "value" : "Colaborar en la traducción…"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contribuer à une traduction…"
+            "value" : "Contribuer à la traduction…"
           }
         },
         "ja" : {
@@ -967,7 +967,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entwicklung"
+            "value" : "Entwickler"
           }
         },
         "en" : {
@@ -985,7 +985,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Développement"
+            "value" : "Développeur"
           }
         },
         "ja" : {
@@ -1050,7 +1050,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dispensar"
+            "value" : "Fechar"
           }
         },
         "zh-Hans" : {
@@ -1150,7 +1150,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "現在のプリセットを編集…"
+            "value" : "使用中のプリセットを編集…"
           }
         },
         "pt-BR" : {
@@ -1250,7 +1250,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Écrire à l’assistance : %@"
+            "value" : "Écrire à l’assistance : %@"
           }
         },
         "ja" : {
@@ -1409,7 +1409,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dossier d’exportation : %@"
+            "value" : "Dossier d’exportation : %@"
           }
         },
         "ja" : {
@@ -1574,7 +1574,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "フォルダを記憶しない"
+            "value" : "フォルダの記憶を解除"
           }
         },
         "pt-BR" : {
@@ -1656,7 +1656,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hilfe erhalten"
+            "value" : "Hilfe"
           }
         },
         "en" : {
@@ -1762,7 +1762,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Weiter ausführen"
+            "value" : "Weiterlaufen lassen"
           }
         },
         "en" : {
@@ -1774,25 +1774,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seguir ejecutándose"
+            "value" : "Continuar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Continuer à s’exécuter"
+            "value" : "Continuer"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "実行を続ける"
+            "value" : "処理を続ける"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Continuar em execução"
+            "value" : "Continuar"
           }
         },
         "zh-Hans" : {
@@ -1886,7 +1886,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Langue :\n\nQue souhaitez-vous traduire ou améliorer ?\n"
+            "value" : "Langue :\n\nQue souhaitez-vous traduire ou améliorer ?\n"
           }
         },
         "ja" : {
@@ -1904,7 +1904,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "语言：\n\n您想翻译或改进什么内容？\n"
+            "value" : "语言：\n\n你想翻译或改进什么内容？\n"
           }
         }
       }
@@ -1916,7 +1916,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "موارد التطبيق الألمانية"
+            "value" : "موارد التطبيق العربية"
           }
         },
         "de" : {
@@ -1958,7 +1958,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "日文应用资源"
+            "value" : "简体中文应用资源"
           }
         }
       }
@@ -1975,7 +1975,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Original in den Papierkorb bewegen"
+            "value" : "Original in den Papierkorb legen"
           }
         },
         "en" : {
@@ -2022,13 +2022,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم يُطلب إذن الإشعارات بعد."
+            "value" : "لم يطلب Underpressured إذن الإشعارات بعد."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Erlaubnis für Mitteilungen wurde noch nicht angefragt."
+            "value" : "Underpressured hat noch nicht um Erlaubnis für Mitteilungen gebeten."
           }
         },
         "en" : {
@@ -2040,31 +2040,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aún no se ha solicitado permiso para enviar notificaciones."
+            "value" : "Underpressured aún no ha pedido permiso para enviar notificaciones."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’autorisation d’envoyer des notifications n’a pas encore été demandée."
+            "value" : "Underpressured n’a pas encore demandé l’autorisation d’envoyer des notifications."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "通知の許可はまだリクエストされていません。"
+            "value" : "Underpressuredはまだ通知の許可を求めていません。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A permissão para notificações ainda não foi solicitada."
+            "value" : "O Underpressured ainda não pediu permissão para enviar notificações."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "尚未请求通知权限。"
+            "value" : "Underpressured 尚未请求通知权限。"
           }
         }
       }
@@ -2151,7 +2151,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les notifications sont bloquées dans Réglages Système. Choisissez Notifications, puis Underpressured pour les autoriser."
+            "value" : "Les notifications sont bloquées dans Réglages Système. Pour les autoriser, choisissez Notifications, puis Underpressured."
           }
         },
         "ja" : {
@@ -2169,7 +2169,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "通知已在系统设置中被阻止。请选择“通知”，然后选择 Underpressured 以允许通知。"
+            "value" : "系统设置已阻止通知。若要允许，请选择“通知”，然后选择“Underpressured”。"
           }
         }
       }
@@ -2185,7 +2185,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nach Abschluss der Verarbeitung benachrichtigen"
+            "value" : "Benachrichtigen, wenn die Verarbeitung abgeschlossen ist"
           }
         },
         "en" : {
@@ -2321,7 +2321,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "処理が終了したらDockアイコンを弾ませる"
+            "value" : "処理が完了したらDockアイコンを弾ませる"
           }
         },
         "zh-Hans" : {
@@ -2415,7 +2415,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrir les réglages de notifications…"
+            "value" : "Ouvrir les réglages des notifications…"
           }
         },
         "ja" : {
@@ -2462,7 +2462,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Ajustes del Sistema y selecciona Notificaciones y luego Underpressured."
+            "value" : "Abre Ajustes del Sistema, selecciona Notificaciones y luego Underpressured."
           }
         },
         "fr" : {
@@ -2480,13 +2480,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra os Ajustes do Sistema e selecione Notificações e depois Underpressured."
+            "value" : "Abra os Ajustes do Sistema, selecione Notificações e depois Underpressured."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开系统设置并选择“通知”，然后选择 Underpressured。"
+            "value" : "打开系统设置，选择“通知”，然后选择“Underpressured”。"
           }
         }
       }
@@ -2703,59 +2703,6 @@
         }
       }
     },
-    "Quit and reopen the app to apply the language change." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أغلق التطبيق وأعد فتحه لتطبيق تغيير اللغة."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beende und öffne die App erneut, um die Sprachänderung anzuwenden."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quit and reopen the app to apply the language change."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cierra y vuelve a abrir la app para aplicar el cambio de idioma."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quittez et rouvrez l’app pour appliquer le changement de langue."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "言語の変更を適用するには、アプリを終了して再度開いてください。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Encerre e reabra o app para aplicar a alteração de idioma."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "退出并重新打开应用以应用语言更改。"
-          }
-        }
-      }
-    },
     "Redo" : {
       "comment" : "App interface label or action. Match the platform terminology and keep action verbs concise.",
       "localizations" : {
@@ -2798,7 +2745,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refaire"
+            "value" : "Refazer"
           }
         },
         "zh-Hans" : {
@@ -2851,7 +2798,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Substituir todas as predefinições pelas padrão."
+            "value" : "Substituir todas as predefinições pelas originais."
           }
         },
         "zh-Hans" : {
@@ -2939,7 +2886,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Informa de una traducción incorrecta o revisa una traducción mediante los issues o pull requests de GitHub."
+            "value" : "Informa de un error de traducción u ofrécete a revisar una traducción mediante issues o pull requests de GitHub."
           }
         },
         "fr" : {
@@ -2951,19 +2898,19 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "GitHubのIssueまたはプルリクエストで、誤訳を報告したり翻訳をレビューしたりできます。"
+            "value" : "誤訳の報告や翻訳レビューの申し出は、GitHubのIssueまたはプルリクエストで受け付けています。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Relate um erro de tradução ou revise uma tradução por meio de issues ou pull requests no GitHub."
+            "value" : "Relate um erro de tradução ou ofereça-se para revisar uma tradução por meio de issues ou pull requests no GitHub."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "通过 GitHub issue 或 pull request 报告误译或提交翻译审校。"
+            "value" : "可通过 GitHub issue 或 pull request 报告误译，或协助审校翻译。"
           }
         }
       }
@@ -3051,7 +2998,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Réinitialiser tous les préréglages ?"
+            "value" : "Réinitialiser tous les préréglages ?"
           }
         },
         "ja" : {
@@ -3363,7 +3310,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ayuda"
+            "value" : "Soporte"
           }
         },
         "fr" : {
@@ -3509,7 +3456,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um konvertierte Bilder neben den Originalen zu sichern, benötigt Underpressured Zugriff auf „%@“."
+            "value" : "Um konvertierte Bilder neben den Originalen zu speichern, braucht Underpressured Zugriff auf „%@“."
           }
         },
         "en" : {
@@ -3521,7 +3468,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para guardar las imágenes convertidas junto a los originales, Underpressured necesita acceso a “%@”."
+            "value" : "Para guardar las imágenes convertidas junto a los originales, Underpressured necesita acceso a «%@»."
           }
         },
         "fr" : {
@@ -3533,7 +3480,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "変換した画像をオリジナルの隣に保存するには、Underpressured に「%@」へのアクセスを許可する必要があります。"
+            "value" : "変換した画像をオリジナルの隣に保存するには、Underpressuredに「%@」へのアクセスを許可する必要があります。"
           }
         },
         "pt-BR" : {
@@ -3562,7 +3509,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um Kopien in deinem Exportordner zu sichern, benötigt Underpressured erneut Zugriff auf „%@“."
+            "value" : "Um Kopien in deinem Exportordner zu speichern, braucht Underpressured wieder Zugriff auf „%@“."
           }
         },
         "en" : {
@@ -3574,7 +3521,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para guardar copias en tu carpeta de exportación, Underpressured necesita acceder de nuevo a “%@”."
+            "value" : "Para guardar copias en tu carpeta de exportación, Underpressured necesita acceder de nuevo a «%@»."
           }
         },
         "fr" : {
@@ -3586,7 +3533,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "書き出し先フォルダにコピーを保存するには、Underpressured が「%@」に再度アクセスする必要があります。"
+            "value" : "書き出し先フォルダにコピーを保存するには、Underpressuredに「%@」へのアクセスを再度許可する必要があります。"
           }
         },
         "pt-BR" : {
@@ -3598,7 +3545,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要将副本存储到导出文件夹，Underpressured 需要再次访问“%@”。"
+            "value" : "要将副本保存到导出文件夹，Underpressured 需要再次访问“%@”。"
           }
         }
       }
@@ -3879,7 +3826,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine Voreinstellungen werden entfernt und durch die Standardwerte ersetzt. Dies kann nicht rückgängig gemacht werden."
+            "value" : "Deine Voreinstellungen werden gelöscht und durch die Standardwerte ersetzt. Du kannst das nicht widerrufen."
           }
         },
         "en" : {
@@ -3909,7 +3856,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suas predefinições serão removidas e substituídas pelas padrão. Não é possível desfazer esta ação."
+            "value" : "Suas predefinições serão removidas e substituídas pelas originais. Não é possível desfazer esta ação."
           }
         },
         "zh-Hans" : {

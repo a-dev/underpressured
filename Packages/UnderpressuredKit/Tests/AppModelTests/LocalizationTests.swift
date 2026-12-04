@@ -44,6 +44,29 @@ import UnderpressuredCore
 @Suite struct TranslatedResourceTests {
     static let languages = ["es", "pt-BR", "de", "fr", "ar", "ja", "zh-Hans"]
 
+    // Each value names its own language, so a sentinel copied from another catalog fails here.
+    static let bundleCheck = [
+        "es": "Recursos de presentación en español",
+        "pt-BR": "Recursos de apresentação em português",
+        "de": "Deutsche Präsentationsressourcen",
+        "fr": "Ressources de présentation en français",
+        "ar": "موارد العرض العربية",
+        "ja": "日本語の表示用リソース",
+        "zh-Hans": "简体中文界面资源",
+    ]
+
+    @Test func sentinelTableCoversEveryLanguage() {
+        #expect(Set(Self.bundleCheck.keys) == Set(Self.languages))
+    }
+
+    @Test(arguments: languages)
+    func sentinelNamesItsOwnLanguage(language: String) throws {
+        let path = try #require(Bundle.module.path(forResource: language, ofType: "lproj"))
+        let bundle = try #require(Bundle(path: path))
+        let probe = bundle.localizedString(forKey: "localization.bundle-check", value: nil, table: nil)
+        #expect(probe == Self.bundleCheck[language])
+    }
+
     @Test(arguments: languages)
     func compiledTranslationsAndPluralBoundaries(language: String) throws {
         let path = try #require(Bundle.module.path(forResource: language, ofType: "lproj"))
