@@ -28,6 +28,8 @@ struct GeneralSettingsView: View {
     @EnvironmentObject private var updates: DirectUpdater
     #endif
     @AppStorage(UserNotifier.enabledKey) private var notificationsEnabled = true
+    @AppStorage(AppPreferences.bouncesDockOnFinish.key)
+    private var bouncesDockOnFinish = AppPreferences.bouncesDockOnFinish.defaultValue
     @AppStorage(AppPreferences.notifiesOnlyInBackground.key)
     private var notifiesOnlyInBackground = AppPreferences.notifiesOnlyInBackground.defaultValue
     #if DEBUG
@@ -64,6 +66,7 @@ struct GeneralSettingsView: View {
                     }
                 Toggle("Only notify when Underpressured is in the background", isOn: $notifiesOnlyInBackground)
                     .disabled(!notificationsEnabled)
+                Toggle("Bounce the Dock icon when processing finishes", isOn: $bouncesDockOnFinish)
                 if notifier.authorizationStatus == .denied {
                     Text("Notifications are blocked in System Settings. Choose Notifications, then Underpressured, to allow them.")
                         .foregroundStyle(.secondary)

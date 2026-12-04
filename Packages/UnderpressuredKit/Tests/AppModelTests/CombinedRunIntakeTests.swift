@@ -32,6 +32,7 @@ struct CombinedRunIntakeTests {
         codec.hold(.encode)
         let queue = Queue(parallelism: 1, pipeline: pipeline.itemPipeline)
         let notifier = RecordingNotifier()
+        let attention = RecordingAttentionRequester()
         let model = AppModel(
             queue: queue,
             intake: { urls, _, _ in
@@ -40,7 +41,7 @@ struct CombinedRunIntakeTests {
                     #expect(releaseScan.wait(timeout: .now() + 5) == .success)
                 }
                 return ScanResult(items: urls.map { Item(source: $0, droppedRoot: nil) })
-            }, notifier: notifier, isFrontmost: { false }, updateInterval: .zero)
+            }, notifier: notifier, attention: attention, isFrontmost: { false }, updateInterval: .zero)
         model.destination = DestinationSettings(kind: .exportFolder, exportFolder: export)
 
         await model.open([firstSource])
@@ -53,6 +54,7 @@ struct CombinedRunIntakeTests {
         #expect(model.isRunning)
         #expect(model.banner == nil)
         #expect(notifier.posts.isEmpty)
+        #expect(attention.requests == 0)
         let drained = await queue.diagnostics
         #expect(!drained.hasExecutionContext && drained.reservedPaths == 0 && drained.cachedBatches == 0)
         #expect(files.data(at: URL(filePath: "/Export/a.jpg")) == firstOutput)
@@ -64,6 +66,7 @@ struct CombinedRunIntakeTests {
         #expect(files.data(at: URL(filePath: "/Export/a.jpg")) == secondOutput)
         #expect(model.runSummary?.images == 2 && model.runSummary?.optimized == 2)
         #expect(notifier.posts.count == 1)
+        #expect(attention.requests == 1)
     }
 
     @Test(arguments: [1, 2])
