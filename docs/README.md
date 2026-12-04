@@ -14,6 +14,6 @@
 Other locations:
 
 - `design/app-icon/` has the App Store icon.
-- `design/mas/` has the Mac App Store screenshots and the store text for each language.
+- `store/` has the Mac App Store text, screenshots and site screenshots for each language. See [store/README.md](store/README.md).
 - [Tests/COVERAGE.md](../Packages/UnderpressuredKit/Tests/COVERAGE.md) shows which test checks each behavior.
 - [bench/README.md](../bench/README.md) explains the codec benchmarks.
