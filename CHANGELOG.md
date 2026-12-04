@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-05
+
 ### Added
 
 - The file list shows a preview of each optimized image. Waiting, processing, skipped and failed files show a status icon instead. If an output file was moved or deleted, an icon tells you the file is no longer available. To turn previews off, go to Settings > General > File List.
