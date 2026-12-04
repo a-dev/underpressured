@@ -29,6 +29,10 @@ Both targets build `Underpressured.app` with the bundle name `Underpressured`. T
 - The privacy manifest declares no tracking and no collected data. It gives reason `CA92.1` for `UserDefaults`, which holds the app's settings. It gives reason `3B52.1` for file timestamps, which the app reads only from images and folders that the user opens or drops.
 - If the app starts to use another required-reason API, update the manifest.
 
+### Debug build identity
+
+Debug builds of both app targets use the bundle ID `app.underpressured.Underpressured.dev` and the display name "Underpressured Dev". Release keeps `app.underpressured.Underpressured`. So a Debug build has its own settings domain, sandbox container, notification permission, and Launch Services entry, and does not change the installed app. The product name stays `Underpressured.app`, so `just run` and the zip paths do not change.
+
 ### Update settings in the direct target
 
 - Debug builds disable updates, unless fixture settings enable them. Disabled updates show no controls and send no requests.

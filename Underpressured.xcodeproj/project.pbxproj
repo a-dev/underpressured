@@ -390,14 +390,14 @@
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "$(DERIVED_FILE_DIR)/Direct-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Underpressured;
+				INFOPLIST_KEY_CFBundleDisplayName = "Underpressured Dev";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.graphics-design";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Andrei Dementev";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = app.underpressured.Underpressured;
+				PRODUCT_BUNDLE_IDENTIFIER = app.underpressured.Underpressured.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SPARKLE_FEED_URL = "";
 				SPARKLE_PUBLIC_ED_KEY = "";
@@ -476,7 +476,7 @@
 				ENABLE_USER_SELECTED_FILES = readwrite;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Underpressured;
+				INFOPLIST_KEY_CFBundleDisplayName = "Underpressured Dev";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.graphics-design";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Andrei Dementev";
@@ -484,7 +484,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = app.underpressured.Underpressured;
+				PRODUCT_BUNDLE_IDENTIFIER = app.underpressured.Underpressured.dev;
 				PRODUCT_MODULE_NAME = UnderpressuredUpdaterFree;
 				PRODUCT_NAME = Underpressured;
 			};
