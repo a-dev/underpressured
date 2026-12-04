@@ -13,8 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 NOTICE = ROOT / "Resources/Acknowledgements.txt"
 LOCK = ROOT / "Underpressured.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
-JPEGLI_COMMIT = "031a0077f5799a6041004267fc12b956c1f52a20"
-SPARKLE_ARTIFACT_SHA256 = "17e28312b8e18ab7cdbbe09a6fb28cc55a5479ec6c371dbc07cdecd2a14fd959"
+JPEGLI_COMMIT = "c7d342c25d3587ac0110c915989ad94f414b6c8d"
+SPARKLE_ARTIFACT_SHA256 = "4c2e48a3e50ebcc2c88a58a4c7264a1a99c3c31857ce754357afb9cdb323022a"
 
 
 def fail(message: str) -> None:
@@ -179,19 +179,19 @@ def sparkle_checkout(explicit: Path | None) -> Path | None:
 def verify_sparkle(acknowledgements: dict[str, str], source: Path) -> None:
     lock = json.loads(LOCK.read_text(encoding="utf-8"))
     pin = next((item for item in lock["pins"] if item["identity"] == "sparkle"), None)
-    if pin is None or pin["state"]["version"] != "2.10.0":
-        fail("Package.resolved does not pin Sparkle 2.10.0")
+    if pin is None or pin["state"]["version"] != "2.10.1":
+        fail("Package.resolved does not pin Sparkle 2.10.1")
     revision = pin["state"]["revision"]
     actual_revision = run(["git", "rev-parse", "HEAD"], cwd=source).strip()
     if actual_revision != revision:
         fail(f"Sparkle checkout is {actual_revision}, expected {revision}")
     manifest = (source / "Package.swift").read_text(encoding="utf-8")
-    if 'let version = "2.10.0"' not in manifest or SPARKLE_ARTIFACT_SHA256 not in manifest:
+    if 'let version = "2.10.1"' not in manifest or SPARKLE_ARTIFACT_SHA256 not in manifest:
         fail("Sparkle Package.swift version or binary artifact checksum differs from the recorded pin")
-    verify_license_file(acknowledgements, "Sparkle 2.10.0", source / "LICENSE")
+    verify_license_file(acknowledgements, "Sparkle 2.10.1", source / "LICENSE")
     verify_license_file(
         acknowledgements,
-        "ed25519-sparkle (vendored by Sparkle 2.10.0)",
+        "ed25519-sparkle (vendored by Sparkle 2.10.1)",
         source / "Vendor/ed25519-sparkle/license.txt",
     )
     print(f"Verified Sparkle source license texts at revision {actual_revision}.")
@@ -212,7 +212,7 @@ def verify_sparkle_framework(acknowledgements: dict[str, str], app_bundle: Path)
         fail(f"app bundle does not contain Sparkle.framework: {sparkle}")
     # The upstream Sparkle LICENSE is itself the inventory for the package's helper tools
     # and its separately licensed external components; keep these markers present.
-    sparkle_text = acknowledgements["Sparkle 2.10.0"]
+    sparkle_text = acknowledgements["Sparkle 2.10.1"]
     for marker in ("bsdiff.c", "sais.c", "SUSignatureVerifier.m", "Portable C implementation of Ed25519"):
         if marker not in sparkle_text:
             fail(f"Sparkle acknowledgements omit upstream external-license entry: {marker}")
@@ -227,7 +227,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--sparkle-source", type=Path,
-        help="resolved Sparkle 2.10.0 checkout; auto-detected when exactly one exists in Xcode DerivedData",
+        help="resolved Sparkle 2.10.1 checkout; auto-detected when exactly one exists in Xcode DerivedData",
     )
     parser.add_argument(
         "--skip-sparkle-check", action="store_true",

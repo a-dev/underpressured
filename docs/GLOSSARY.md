@@ -30,7 +30,7 @@ Use these terms in code and in documentation. [Architecture](architecture.md) te
 | Source identity | How the app recognizes the same input file, by path or by the file itself, including hard links. |
 | Queue | The batches that wait or process, in intake order. |
 | Run | All intake and batches from the start of activity until no scan, admission, or unfinished item remains. Run totals describe one Run. Result history can contain many Runs. |
-| Queue execution interval | The time from an admission until all admitted work is done. One Run can contain many intervals. |
+| Queue execution interval | The time from an admission until all admitted work is done, including codec calls left running by a cancellation. One Run can contain many intervals. |
 | Name clash | An output path that is already in use, so the app adds a number to the filename. |
 | Commit | The moment a finished output appears at its destination. A committed output stays, even if a cancellation or a source cleanup occurs later. |
 | Optimization mark | Stored facts about a written file: settings, format, size, and modification date. The app uses the mark to find repeat work. |
@@ -44,4 +44,5 @@ Use these terms in code and in documentation. [Architecture](architecture.md) te
 | Skipped | The app did not change the image on purpose. Export can still write an unchanged copy. |
 | Failed | An error stopped the item. |
 | Cancelled | A cancellation stopped an unfinished item. |
+| Preview | A small thumbnail of an Optimized item's committed output, shown in its file list row. An item Skipped as already optimized shows a dimmed thumbnail of its copy or source. It is not Quick Look, which opens a selected file in a separate panel. |
 | Savings | Original size minus output size, in bytes and in percent. Negative savings mean the file got larger. |

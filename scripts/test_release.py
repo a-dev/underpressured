@@ -51,7 +51,7 @@ def prereq_fixture(root):
         p.chmod(0o700)
     resources = a.sparkle_bin.parent / "Sparkle.xcframework/macos-arm64/ Sparkle.framework/Resources"
     resources.mkdir(parents=True)
-    (resources / "Info.plist").write_bytes(plistlib.dumps({"CFBundleShortVersionString": "2.10.0"}))
+    (resources / "Info.plist").write_bytes(plistlib.dumps({"CFBundleShortVersionString": "2.10.1"}))
     return a
 
 
@@ -107,7 +107,7 @@ class ReleaseTests(unittest.TestCase):
             with patch.object(release, "ROOT", repository(d)), patch.object(release, "run") as run:
                 pinfile = repository(d) / "Underpressured.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
                 pinfile.parent.mkdir(parents=True)
-                pinfile.write_text('{"pins":[{"identity":"sparkle","state":{"version":"2.10.0"}}]}')
+                pinfile.write_text('{"pins":[{"identity":"sparkle","state":{"version":"2.10.1"}}]}')
                 release.prerequisites(a, "1")
                 run.assert_not_called()
                 self.assertFalse(a.output.exists())
@@ -130,7 +130,7 @@ class ReleaseTests(unittest.TestCase):
                 a = prereq_fixture(d)
                 pinfile = repository(d) / "Underpressured.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
                 pinfile.parent.mkdir(parents=True)
-                pinfile.write_text('{"pins":[{"identity":"sparkle","state":{"version":"2.10.0"}}]}')
+                pinfile.write_text('{"pins":[{"identity":"sparkle","state":{"version":"2.10.1"}}]}')
                 mutate(a)
                 with patch.object(release, "ROOT", repository(d)), self.assertRaisesRegex(ValueError, message):
                     release.prerequisites(a, "2")
@@ -141,7 +141,7 @@ class ReleaseTests(unittest.TestCase):
             a.dry_run = False
             pinfile = repository(d) / "Underpressured.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
             pinfile.parent.mkdir(parents=True)
-            pinfile.write_text('{"pins":[{"identity":"sparkle","state":{"version":"2.10.0"}}]}')
+            pinfile.write_text('{"pins":[{"identity":"sparkle","state":{"version":"2.10.1"}}]}')
             (repository(d) / "LICENSE").write_text("fixture license")
             with patch.object(release, "ROOT", repository(d)), patch.object(release, "run", return_value=""), patch.object(release.shutil, "which", return_value=None):
                 with self.assertRaisesRegex(ValueError, "missing tool: xcodebuild"):
@@ -158,7 +158,7 @@ class ReleaseTests(unittest.TestCase):
                 a.dry_run = False
                 pins = checkout / "Underpressured.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
                 pins.parent.mkdir(parents=True)
-                pins.write_text('{"pins":[{"identity":"sparkle","state":{"version":"2.10.0"}}]}')
+                pins.write_text('{"pins":[{"identity":"sparkle","state":{"version":"2.10.1"}}]}')
                 (checkout / "LICENSE").write_text("fixture")
                 a.acknowledgements_reviewed = True
                 if case == "license":
@@ -279,7 +279,7 @@ class ReleaseTests(unittest.TestCase):
             repo = repository(d)
             pinfile = repo / "Underpressured.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
             pinfile.parent.mkdir(parents=True)
-            pinfile.write_text('{"pins":[{"identity":"sparkle","state":{"version":"2.10.0"}}]}')
+            pinfile.write_text('{"pins":[{"identity":"sparkle","state":{"version":"2.10.1"}}]}')
             config = repo / "Config/Version.xcconfig"
             config.parent.mkdir(parents=True)
             config.write_text("MARKETING_VERSION = 1.2.3\nCURRENT_PROJECT_VERSION = 1\n")

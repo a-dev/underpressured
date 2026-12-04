@@ -15,7 +15,7 @@ Run the `Underpressured` scheme. The first dependency build downloads the pinned
 
 | Target | Distribution | Updates |
 | --- | --- | --- |
-| `Underpressured` | Direct download | Sparkle 2.10.0 |
+| `Underpressured` | Direct download | Sparkle 2.10.1 |
 | `UnderpressuredUpdaterFree` | App Sandbox | No Sparkle, no helpers, no update settings, no `DIRECT_DISTRIBUTION` code |
 
 The two targets use the same app sources and package products.
@@ -28,6 +28,10 @@ Both targets build `Underpressured.app` with the bundle name `Underpressured`. T
 - Only this target ships `Resources/PrivacyInfo.xcprivacy` and sets `ITSAppUsesNonExemptEncryption` to `NO`.
 - The privacy manifest declares no tracking and no collected data. It gives reason `CA92.1` for `UserDefaults`, which holds the app's settings. It gives reason `3B52.1` for file timestamps, which the app reads only from images and folders that the user opens or drops.
 - If the app starts to use another required-reason API, update the manifest.
+
+### Debug build identity
+
+Debug builds of both app targets use the bundle ID `app.underpressured.Underpressured.dev` and the display name "Underpressured Dev". Release keeps `app.underpressured.Underpressured`. So a Debug build has its own settings domain, sandbox container, notification permission, and Launch Services entry, and does not change the installed app. The product name stays `Underpressured.app`, so `just run` and the zip paths do not change.
 
 ### Update settings in the direct target
 
@@ -212,6 +216,20 @@ Prepare completed, skipped, failed, and unavailable rows, several presets, a 70-
 | Examine the Arabic layout and the seven-language captures. Use the keyboard and VoiceOver. | Controls are readable and do not overlap. The right-to-left layout, focus, and speech order are correct. |
 | Quit or close during processing. Test Escape, Command-period, and Return one at a time. | Escape and Command-period keep processing. Return cancels and quits after the queue is idle. |
 
+
+### Row previews, Dock bounce, and notifications
+
+All checks are pending until a person records a result.
+
+| Check | Expected result |
+| --- | --- |
+| Turn previews on. Process 100 or more files and scroll the list. | Scrolling stays smooth. Record whether 44 points looks right or 32 points is better. |
+| Process a file with Replace originals, then process it again with other settings. | The thumbnail updates to the new output. |
+| Delete an output in Finder, then relaunch or make the row draw again. | The slot shows the gray info symbol with the tooltip "File no longer available". |
+| Turn on Reduce Motion. Process a large file. | The processing row shows the ellipsis symbol in the leading slot. |
+| Turn on the Dock bounce. Finish a Run with the app in the background, then with the app frontmost. | One bounce in the background. No bounce while frontmost. |
+| Turn off "Only notify when Underpressured is in the background". Finish a Run with the app frontmost. | The completion banner shows. |
+| Examine previews in Arabic, with VoiceOver. | The slot is on the right edge. VoiceOver row labels are the same as with previews off. |
 
 ## Sandboxed app checks
 

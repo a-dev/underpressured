@@ -1,5 +1,6 @@
 import AppKit
 import AppModel
+import MacPlatform
 import QuickLook
 import QuickLookUI
 import SwiftUI
@@ -17,6 +18,8 @@ struct ItemListView: View {
     @State private var arrowForwarder: Any?
     @FocusState private var isFocused: Bool
     @State private var focusAnchor = NSView()
+    @AppStorage(AppPreferences.showsRowPreviews.key)
+    private var showsPreviews = AppPreferences.showsRowPreviews.defaultValue
 
     private var previewURLs: [URL] { model.openableURLs(for: model.selection) }
 
@@ -26,7 +29,7 @@ struct ItemListView: View {
             ForEach(model.sections) { section in
                 Section {
                     ForEach(section.rows) { row in
-                        ItemRowView(row: row, isOpenable: row.openURL.map(availableURLs.contains) ?? false,
+                        ItemRowView(row: row, showsPreview: showsPreviews, isOpenable: row.openURL.map(availableURLs.contains) ?? false,
                                     open: { open([row.id]) }, quickLook: { previewRow(row.id) },
                                     reveal: { reveal([row.id]) })
                             .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
@@ -161,6 +164,7 @@ private struct SectionHeaderView: View {
 
 private struct ItemRowView: View {
     let row: ItemRow
+    let showsPreview: Bool
     let isOpenable: Bool
     let open: () -> Void
     let quickLook: () -> Void
@@ -178,7 +182,11 @@ private struct ItemRowView: View {
     }
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
+        // Top alignment puts the slot's status symbol on the file-name line.
+        HStack(alignment: showsPreview ? .top : .firstTextBaseline, spacing: 12) {
+            if showsPreview {
+                RowLeadingSlot(status: row.status, previewURL: row.previewURL)
+            }
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 4) {
                     Text(verbatim: FileText.name(row.name)).lineLimit(1).truncationMode(.middle)
@@ -197,7 +205,7 @@ private struct ItemRowView: View {
             }
             Spacer(minLength: 8)
             HStack(spacing: 6) {
-                if row.isProcessing {
+                if row.isProcessing && !showsPreview {
                     if reduceMotion {
                         Image(systemName: "ellipsis.circle").foregroundStyle(secondary)
                     } else {
@@ -222,6 +230,90 @@ private struct ItemRowView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(row.accessibilityLabel)
         .modifier(OpenActions(isOpenable: isOpenable, open: open, quickLook: quickLook, reveal: reveal))
+    }
+}
+
+/// The fixed slot before the file name: a status symbol on the name's line, the optimized output's thumbnail,
+/// or a dimmed thumbnail of an already-optimized Skipped file.
+/// The slot overhangs the row's vertical insets, so a thumbnail does not make the row taller than its text.
+/// Decorative: the row's accessibility label already states the status.
+private struct RowLeadingSlot: View {
+    let status: RowStatus
+    let previewURL: URL?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var thumbnail: NSImage?
+    @State private var loadedURL: URL?
+
+    private static let width: CGFloat = 44
+    private static let height: CGFloat = 40
+    /// How far the slot extends into the row's top and bottom insets.
+    private static let overhang: CGFloat = 4
+    private static let skippedOpacity: Double = 0.5
+
+    var body: some View {
+        // Color.clear keeps the slot in the layout while the thumbnail loads. An empty
+        // `content` would otherwise drop the frame and the task, so loading would never start.
+        ZStack(alignment: .top) { Color.clear; content }
+            .frame(width: Self.width, height: Self.height)
+            .padding(.vertical, -Self.overhang)
+            .accessibilityHidden(true)
+            .task(id: previewURL) {
+                thumbnail = nil
+                loadedURL = nil
+                guard let previewURL else { return }
+                thumbnail = await ThumbnailProvider.shared.thumbnail(for: previewURL)
+                loadedURL = previewURL
+            }
+    }
+
+    @ViewBuilder private var content: some View {
+        switch status {
+        case .waiting:
+            symbol("clock", .secondary)
+        case .processing:
+            if reduceMotion {
+                symbol("ellipsis.circle", .secondary)
+            } else {
+                onNameLine(ProgressView().controlSize(.mini))
+            }
+        case .failed:
+            symbol("exclamationmark.triangle", .orange)
+        case .skipped where thumbnail != nil:
+            // Dimmed: the file was left unchanged, unlike an Optimized output.
+            thumbnailImage.opacity(Self.skippedOpacity)
+        case .skipped, .cancelled:
+            onNameLine(Image(systemName: "circle.fill").font(.system(size: 6)).foregroundStyle(.tertiary))
+        case .optimized:
+            if thumbnail != nil {
+                thumbnailImage
+            } else if loadedURL != nil || previewURL == nil {
+                symbol("info.circle", .gray)
+                    .help(Text("File no longer available",
+                               comment: "Tooltip on a file list row whose output file is missing or has no preview."))
+            }
+        }
+    }
+
+    @ViewBuilder private var thumbnailImage: some View {
+        if let thumbnail {
+            Image(nsImage: thumbnail)
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .clipShape(RoundedRectangle(cornerRadius: 4))
+                .frame(maxHeight: .infinity)
+        }
+    }
+
+    private func symbol(_ name: String, _ style: some ShapeStyle) -> some View {
+        onNameLine(Image(systemName: name).font(.callout).foregroundStyle(style))
+    }
+
+    /// Centers `view` on the first line of the file name: a hidden space in the name's font
+    /// has that line's height, and the top padding cancels the slot's overhang.
+    private func onNameLine(_ view: some View) -> some View {
+        Text(verbatim: " ").hidden()
+            .overlay { view }
+            .padding(.top, Self.overhang)
     }
 }
 

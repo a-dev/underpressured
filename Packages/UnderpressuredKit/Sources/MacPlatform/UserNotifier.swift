@@ -18,7 +18,11 @@ public final class UserNotifier: Notifier {
     @ObservationIgnored private let readAuthorization: () async -> UNAuthorizationStatus
     @ObservationIgnored private let authorize: () async -> Void
 
+    /// The center holds its delegate weakly; this static reference keeps it alive for the process.
+    private static let presentationDelegate = ForegroundPresentationDelegate()
+
     public convenience init() {
+        UNUserNotificationCenter.current().delegate = Self.presentationDelegate
         self.init(readAuthorization: {
             await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
         }, authorize: {
@@ -61,5 +65,15 @@ public final class UserNotifier: Notifier {
             let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
             try? await center.add(request)
         }
+    }
+}
+
+/// Shows banners while the app is frontmost. `AppModel` decides whether to post at all.
+final class ForegroundPresentationDelegate: NSObject, UNUserNotificationCenterDelegate, Sendable {
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification
+    ) async -> UNNotificationPresentationOptions {
+        [.banner, .sound]
     }
 }

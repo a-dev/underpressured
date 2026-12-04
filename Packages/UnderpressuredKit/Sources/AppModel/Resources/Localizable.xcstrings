@@ -308,13 +308,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ a mais, %2$@ por cento"
+            "value" : "%1$@ maior, %2$@ por cento"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "增加 %1$@，%2$@％"
+            "value" : "增加 %1$@，百分之%2$@"
           }
         }
       }
@@ -355,7 +355,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ / %2$@完了、%3$@"
+            "value" : "%2$@件中%1$@件完了、%3$@"
           }
         },
         "pt-BR" : {
@@ -367,7 +367,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已完成%1$@ / %2$@，%3$@"
+            "value" : "共 %2$@ 张，已完成 %1$@ 张，%3$@"
           }
         }
       }
@@ -396,7 +396,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ por ciento más"
+            "value" : "%1$@ por ciento más grande"
           }
         },
         "fr" : {
@@ -420,7 +420,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "增加%@％"
+            "value" : "增加百分之%@"
           }
         }
       }
@@ -449,7 +449,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ por ciento menos"
+            "value" : "%1$@ por ciento más pequeña"
           }
         },
         "fr" : {
@@ -473,7 +473,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "减少%@％"
+            "value" : "减少百分之%@"
           }
         }
       }
@@ -579,7 +579,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@预设，当前使用"
+            "value" : "%@预设，当前预设"
           }
         }
       }
@@ -738,7 +738,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "节省 %1$@，%2$@％"
+            "value" : "节省 %1$@，百分之%2$@"
           }
         }
       }
@@ -755,7 +755,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ bis %2$@"
+            "value" : "%1$@ auf %2$@"
           }
         },
         "en" : {
@@ -791,7 +791,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@至%2$@"
+            "value" : "%1$@变为%2$@"
           }
         }
       }
@@ -960,7 +960,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld件をキャンセル"
+                  "value" : "%lld件キャンセル"
                 }
               }
             }
@@ -1246,7 +1246,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld件をスキップ"
+                  "value" : "%lld件スキップ"
                 }
               }
             }
@@ -1258,13 +1258,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld ignorada"
+                  "value" : "%lld pulada"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld ignoradas"
+                  "value" : "%lld puladas"
                 }
               }
             }
@@ -1426,7 +1426,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アクティブ"
+            "value" : "使用中"
           }
         },
         "pt-BR" : {
@@ -1555,7 +1555,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "محسّنة بالفعل"
+            "value" : "مثالية بالفعل"
           }
         },
         "de" : {
@@ -1579,7 +1579,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Déjà optimal"
+            "value" : "Déjà optimale"
           }
         },
         "ja" : {
@@ -1591,7 +1591,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Já está otimizada"
+            "value" : "Já está ideal"
           }
         },
         "zh-Hans" : {
@@ -1632,7 +1632,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Déjà optimisé avec ces réglages"
+            "value" : "Déjà optimisée avec ces réglages"
           }
         },
         "ja" : {
@@ -1873,7 +1873,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يمكن حفظ %@ حتى الآن. اختر JPEG أو PNG للتحويل"
+            "value" : "لا يمكن الحفظ بتنسيق ⁨%@⁩ بعد. اختر JPEG أو PNG للتحويل"
           }
         },
         "de" : {
@@ -1891,84 +1891,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aún no se puede guardar %@. Elige JPEG o PNG para convertirlo"
+            "value" : "Aún no se puede guardar en formato %@. Elige JPEG o PNG para convertir la imagen"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible d’enregistrer %@ pour le moment. Choisissez JPEG ou PNG pour le convertir"
+            "value" : "Impossible d’écrire au format %@ pour l’instant. Choisissez JPEG ou PNG pour convertir l’image"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@はまだ書き込めません。JPEGまたはPNGを選んで変換してください"
+            "value" : "%@形式での保存にはまだ対応していません。JPEGかPNGを選んで変換してください"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ainda não é possível gravar %@. Escolha JPEG ou PNG para converter"
+            "value" : "Ainda não é possível salvar no formato %@. Escolha JPEG ou PNG para converter a imagem"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "暂不支持写入%@。请选择 JPEG 或 PNG 进行转换"
-          }
-        }
-      }
-    },
-    "Cancel scanning and any remaining images and quit?" : {
-      "comment" : "Quit confirmation while scanning files.",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "هل تريد إلغاء الفحص وأي صور متبقية ثم الإنهاء؟"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scanvorgang und alle verbleibenden Bilder abbrechen und beenden?"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel scanning and any remaining images and quit?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Cancelar el análisis y el procesamiento de las imágenes restantes y salir?"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Annuler l’analyse et le traitement des images restantes, puis quitter ?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "スキャンと残りの画像処理をキャンセルして終了しますか？"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancelar a verificação e as imagens restantes e sair?"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消扫描和剩余图像处理并退出？"
+            "value" : "暂不支持保存为 %@ 格式。请选择 JPEG 或 PNG 进行转换"
           }
         }
       }
@@ -1979,7 +1926,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أُلغيت"
+            "value" : "ملغاة"
           }
         },
         "de" : {
@@ -2085,13 +2032,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تغيير إعداد عدم الفقد"
+            "value" : "تغيير خيار «دون فقد» في الإعداد المسبق"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verlustfreie Einstellung ändern"
+            "value" : "„Verlustfrei“ der Voreinstellung ändern"
           }
         },
         "en" : {
@@ -2103,13 +2050,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cambiar el ajuste sin pérdida del preajuste"
+            "value" : "Cambiar «Sin pérdida» del preajuste"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modifier le réglage sans perte du préréglage"
+            "value" : "Modifier l’option Sans perte du préréglage"
           }
         },
         "ja" : {
@@ -2121,13 +2068,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alterar opção sem perdas da predefinição"
+            "value" : "Alterar Sem perdas da predefinição"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "更改预设无损设置"
+            "value" : "更改预设的“无损”设置"
           }
         }
       }
@@ -2562,13 +2509,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعذر الحفاظ على جودة JPEG دون فقد. لم يتغير المصدر. أعد المحاولة أو أوقف الوضع غير الفاقد للسماح بالترميز مع فقد."
+            "value" : "تعذر الحفاظ على جودة JPEG دون فقد. لم يتغير المصدر. أعد المحاولة أو أوقف «دون فقد» للسماح بالترميز مع فقد"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verlustfreie JPEG-Qualität konnte nicht erhalten werden. Quelle unverändert. Erneut versuchen oder den verlustfreien Modus für verlustbehaftete Codierung deaktivieren."
+            "value" : "JPEG konnte nicht verlustfrei gespeichert werden. Die Quelle ist unverändert. Versuche es erneut oder schalte „Verlustfrei“ aus, um verlustbehaftete Codierung zu erlauben"
           }
         },
         "en" : {
@@ -2580,13 +2527,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se pudo conservar la calidad JPEG sin pérdida. El archivo original no se ha modificado. Vuelve a intentarlo o desactiva «Sin pérdida» para permitir la codificación con pérdida."
+            "value" : "No se pudo conservar la calidad JPEG sin pérdida. El original no se modificó. Vuelve a intentarlo o desactiva «Sin pérdida» para permitir la codificación con pérdida"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible de préserver la qualité JPEG sans perte. La source n’a pas été modifiée. Réessayez ou désactivez Sans perte pour autoriser un encodage avec perte"
+            "value" : "Impossible de conserver la qualité JPEG sans perte. La source est intacte. Réessayez ou désactivez Sans perte pour autoriser un encodage avec perte"
           }
         },
         "ja" : {
@@ -2598,7 +2545,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não foi possível manter a qualidade JPEG sem perdas. A origem não foi alterada. Tente novamente ou desative a opção sem perdas para permitir a codificação com perdas."
+            "value" : "Não foi possível manter a qualidade JPEG sem perdas. O original não foi alterado. Tente novamente ou desative Sem perdas para permitir a codificação com perdas"
           }
         },
         "zh-Hans" : {
@@ -2727,7 +2674,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ziel während der Verarbeitung geändert"
+            "value" : "Ziel hat sich während der Verarbeitung geändert"
           }
         },
         "en" : {
@@ -2774,7 +2721,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الوجهة: %@"
+            "value" : "الوجهة: ⁨%@⁩"
           }
         },
         "de" : {
@@ -2798,7 +2745,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Destination : %@"
+            "value" : "Destination : %@"
           }
         },
         "ja" : {
@@ -3163,7 +3110,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Error"
+            "value" : "Fallida"
           }
         },
         "fr" : {
@@ -3204,7 +3151,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Datei während der Verarbeitung geändert"
+            "value" : "Datei hat sich während der Verarbeitung geändert"
           }
         },
         "en" : {
@@ -3416,7 +3363,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Höhere Qualität erhält mehr Details, während niedrigere Qualität kleinere Dateien ergibt."
+            "value" : "Höhere Qualität erhält mehr Details, niedrigere Qualität ergibt kleinere Dateien."
           }
         },
         "en" : {
@@ -3452,7 +3399,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "质量越高，保留的细节越多，而质量越低，文件越小。"
+            "value" : "质量越高，保留的细节越多；质量越低，文件越小。"
           }
         }
       }
@@ -3487,7 +3434,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les images conservent leur apparence d’origine. Le redimensionnement peut modifier certains détails. L’enregistrement au format JPEG rend les zones transparentes blanches."
+            "value" : "Les images conservent leur apparence d’origine. Le redimensionnement peut modifier certains détails. Au format JPEG, les zones transparentes deviennent blanches."
           }
         },
         "ja" : {
@@ -3622,7 +3569,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تم الاحتفاظ بالألوان الكاملة"
+            "value" : "الألوان محفوظة كاملة"
           }
         },
         "de" : {
@@ -3640,13 +3587,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "se conservó el color completo"
+            "value" : "color completo conservado"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "couleurs complètes conservées"
+            "value" : "toutes les couleurs conservées"
           }
         },
         "ja" : {
@@ -3658,7 +3605,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "manteve todas as cores"
+            "value" : "todas as cores mantidas"
           }
         },
         "zh-Hans" : {
@@ -3676,7 +3623,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "موارد العرض الألمانية"
+            "value" : "موارد العرض العربية"
           }
         },
         "de" : {
@@ -3806,13 +3753,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Définit comme préréglage actif ; ouvre ses réglages s’il est déjà actif"
+            "value" : "Définit comme préréglage actif ; ouvre ses réglages s’il est déjà actif"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アクティブなプリセットにします。すでにアクティブな場合は設定を開きます"
+            "value" : "使用中のプリセットにします。すでに使用中の場合は設定を開きます"
           }
         },
         "pt-BR" : {
@@ -3894,7 +3841,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Längste Kante maximal"
+            "value" : "Maximale Kantenlänge"
           }
         },
         "en" : {
@@ -3924,13 +3871,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maior lado máximo"
+            "value" : "Lado maior máximo"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最长边上限"
+            "value" : "最大长边"
           }
         }
       }
@@ -3994,7 +3941,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نقل إلى موضع أسبق"
+            "value" : "نقل لأعلى"
           }
         },
         "de" : {
@@ -4024,7 +3971,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "前へ移動"
+            "value" : "上へ移動"
           }
         },
         "pt-BR" : {
@@ -4047,7 +3994,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نقل إلى موضع تالٍ"
+            "value" : "نقل لأسفل"
           }
         },
         "de" : {
@@ -4077,7 +4024,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "後ろへ移動"
+            "value" : "下へ移動"
           }
         },
         "pt-BR" : {
@@ -4454,7 +4401,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não há Lixo nesta unidade"
+            "value" : "Não há Lixo neste volume"
           }
         },
         "zh-Hans" : {
@@ -4471,7 +4418,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "بدون تغيير"
+            "value" : "بلا حد"
           }
         },
         "de" : {
@@ -4762,7 +4709,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "aucune optimisation"
+            "value" : "aucune image optimisée"
           }
         },
         "ja" : {
@@ -4897,7 +4844,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تحسين الصور"
+            "value" : "جارٍ تحسين الصور"
           }
         },
         "de" : {
@@ -4950,7 +4897,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أو اضغط Command O لاختيار الملفات"
+            "value" : "أو اضغط على Command-O لاختيار الملفات"
           }
         },
         "de" : {
@@ -4986,7 +4933,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ou pressione Command O para escolher arquivos"
+            "value" : "Ou pressione Comando + O para escolher arquivos"
           }
         },
         "zh-Hans" : {
@@ -5133,7 +5080,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fichier de sortie enregistré ; impossible de supprimer l’original"
+            "value" : "Fichier de sortie enregistré ; impossible de supprimer l’original"
           }
         },
         "ja" : {
@@ -5268,13 +5215,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يُستخدم إعداد الجودة عند تفعيل الوضع غير الفاقد."
+            "value" : "لا تُستخدم الجودة عند تفعيل «دون فقد»."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bei aktiviertem verlustfreiem Modus wird die Qualitätseinstellung nicht verwendet."
+            "value" : "Solange „Verlustfrei“ aktiv ist, wird die Qualität nicht verwendet."
           }
         },
         "en" : {
@@ -5298,13 +5245,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ロスレスがオンの間、画質設定は使用されません。"
+            "value" : "ロスレスがオンのときは画質を使用しません。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A qualidade não é usada quando a opção sem perdas está ativada."
+            "value" : "A qualidade não é usada quando Sem perdas está ativado."
           }
         },
         "zh-Hans" : {
@@ -5364,6 +5311,59 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quick Look"
+          }
+        }
+      }
+    },
+    "quit.intake" : {
+      "comment" : "Quit confirmation while dropped files and folders are still being added.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد الإنهاء قبل تحسين كل الصور؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beenden, bevor alle Bilder optimiert sind?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit before all images are optimized?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Salir antes de optimizar todas las imágenes?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter avant que toutes les images soient optimisées ?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべての画像の最適化が終わる前に終了しますか？"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sair antes de otimizar todas as imagens?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要在所有图像优化完成前退出吗？"
           }
         }
       }
@@ -5473,13 +5473,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Annuler le traitement de %lld image restante et quitter ?"
+                  "value" : "Annuler le traitement de %lld image restante et quitter ?"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Annuler le traitement de %lld images restantes et quitter ?"
+                  "value" : "Annuler le traitement de %lld images restantes et quitter ?"
                 }
               }
             }
@@ -5503,13 +5503,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Cancelar a imagem restante (%lld) e sair?"
+                  "value" : "Cancelar %lld imagem restante e sair?"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Cancelar as imagens restantes (%lld) e sair?"
+                  "value" : "Cancelar as %lld imagens restantes e sair?"
                 }
               }
             }
@@ -5859,7 +5859,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "auf %1$@ → %2$@ skaliert"
+            "value" : "skaliert %1$@ → %2$@"
           }
         },
         "en" : {
@@ -5987,13 +5987,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld archivo no gráfico omitido"
+                  "value" : "%lld otro archivo ignorado"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld archivos no gráficos omitidos"
+                  "value" : "%lld otros archivos ignorados"
                 }
               }
             }
@@ -6334,7 +6334,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إظهار النتائج التالية فقط: %@"
+            "value" : "إظهار ⁨%@⁩ فقط"
           }
         },
         "de" : {
@@ -6358,7 +6358,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afficher uniquement : %@"
+            "value" : "Afficher uniquement : %@"
           }
         },
         "ja" : {
@@ -6387,7 +6387,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يعرض"
+            "value" : "معروض"
           }
         },
         "de" : {
@@ -6405,13 +6405,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "mostrando"
+            "value" : "visible"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "affichage"
+            "value" : "affiché"
           }
         },
         "ja" : {
@@ -6423,7 +6423,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "exibindo"
+            "value" : "visível"
           }
         },
         "zh-Hans" : {
@@ -6476,7 +6476,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ignorada"
+            "value" : "Pulada"
           }
         },
         "zh-Hans" : {
@@ -6523,7 +6523,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "小"
+            "value" : "小サイズ"
           }
         },
         "pt-BR" : {
@@ -6535,7 +6535,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "小"
+            "value" : "小尺寸"
           }
         }
       }
@@ -6570,7 +6570,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vers JPEG"
+            "value" : "En JPEG"
           }
         },
         "ja" : {
@@ -6623,7 +6623,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vers PNG"
+            "value" : "En PNG"
           }
         },
         "ja" : {
@@ -6652,7 +6652,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "غير مدعوم: %@"
+            "value" : "غير مدعوم: ⁨%@⁩"
           }
         },
         "de" : {
@@ -6676,7 +6676,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Non pris en charge : %@"
+            "value" : "Non pris en charge : %@"
           }
         },
         "ja" : {

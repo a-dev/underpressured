@@ -10,6 +10,8 @@ import UniformTypeIdentifiers
 /// 031a0077f5799a6041004267fc12b956c1f52a20):
 /// - JPEG decoded then resized to 128×96: distance 1 = 63.4817; distance 10 = 39.7828.
 /// - PNG converted at 256×192: distance 1 = 81.9762; distance 10 = 51.7946.
+/// Reproduced to four decimals with jpegli c7d342c25d3587ac0110c915989ad94f414b6c8d
+/// on macOS 27.2.1 and Xcode 27.2.
 /// Floors 55 and 70 leave 8.48 and 11.98 points below the real outputs, and
 /// 15.22 and 18.21 points above the degraded controls. Control ceilings 45 and 60
 /// also require the fixture to retain its separating power. These empirical

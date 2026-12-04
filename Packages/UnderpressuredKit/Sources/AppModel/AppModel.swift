@@ -114,7 +114,9 @@ public final class AppModel {
     @ObservationIgnored private let settingsStore: any SettingsStore
     @ObservationIgnored private let notifier: any Notifier
     @ObservationIgnored private let sleepPreventer: any SleepPreventer
+    @ObservationIgnored private let attention: any AttentionRequester
     @ObservationIgnored private let isFrontmost: @MainActor () -> Bool
+    @ObservationIgnored private let notifiesOnlyInBackground: @MainActor () -> Bool
     @ObservationIgnored private let fileExists: (URL) -> Bool
     @ObservationIgnored private var delayedFlush: Task<Void, Never>?
     /// Queue events wait here until the next throttled presentation flush (§7.7).
@@ -127,13 +129,16 @@ public final class AppModel {
         settingsStore: any SettingsStore = InMemorySettingsStore(),
         notifier: any Notifier = SilentNotifier(),
         sleepPreventer: any SleepPreventer = NoSleepPreventer(),
+        attention: any AttentionRequester = SilentAttentionRequester(),
         isFrontmost: @escaping @MainActor () -> Bool = { true },
+        notifiesOnlyInBackground: @escaping @MainActor () -> Bool = { true },
         fileExists: @escaping (URL) -> Bool = { FileManager.default.fileExists(atPath: $0.path) },
         folderAccess: any FolderAccess = UnrestrictedFolderAccess(),
         updateInterval: Duration = .milliseconds(100)
     ) {
         self.init(queue: queue, intake: intake, settingsStore: settingsStore,
-                  notifier: notifier, sleepPreventer: sleepPreventer, isFrontmost: isFrontmost,
+                  notifier: notifier, sleepPreventer: sleepPreventer, attention: attention, isFrontmost: isFrontmost,
+                  notifiesOnlyInBackground: notifiesOnlyInBackground,
                   fileExists: fileExists, folderAccess: folderAccess, updateInterval: updateInterval,
                   progressTime: ContinuousProgressTime())
     }
@@ -143,7 +148,9 @@ public final class AppModel {
         settingsStore: any SettingsStore = InMemorySettingsStore(),
         notifier: any Notifier = SilentNotifier(),
         sleepPreventer: any SleepPreventer = NoSleepPreventer(),
+        attention: any AttentionRequester = SilentAttentionRequester(),
         isFrontmost: @escaping @MainActor () -> Bool = { true },
+        notifiesOnlyInBackground: @escaping @MainActor () -> Bool = { true },
         fileExists: @escaping (URL) -> Bool = { FileManager.default.fileExists(atPath: $0.path) },
         folderAccess: any FolderAccess = UnrestrictedFolderAccess(),
         updateInterval: Duration = .milliseconds(100),
@@ -154,7 +161,9 @@ public final class AppModel {
         self.settingsStore = settingsStore
         self.notifier = notifier
         self.sleepPreventer = sleepPreventer
+        self.attention = attention
         self.isFrontmost = isFrontmost
+        self.notifiesOnlyInBackground = notifiesOnlyInBackground
         self.fileExists = fileExists
         let settings = settingsStore.load() ?? .initial
         presets = settings.presets
@@ -298,9 +307,11 @@ public final class AppModel {
     private func runFinished() {
         guard let summary = runSummary else { return }
         showsBanner = true
-        if !isFrontmost() {
+        if !isFrontmost() || !notifiesOnlyInBackground() {
             notifier.post(Presentation.banner(summary, filter: nil).text)
         }
+        // Independent of notification settings; the adapter applies the Dock preference.
+        attention.requestAttention()
     }
 
     /// The current run while running, or the last one when idle; nil before the first Batch.

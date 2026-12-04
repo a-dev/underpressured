@@ -14,6 +14,19 @@ The app needs Apple Silicon and macOS 27 or later. The direct-distribution app h
 - Below the presets, a row shows the destination controls and Clear. Output Format is in each preset's popover.
 - The empty window shows an import symbol and "Choose files or drop images or folders." A click opens the file picker. The idle footer shows "Choose a preset and where to save, then add files."
 - The list groups items by batch. Each row shows the name, relative folder path, state, sizes, savings, and a reason or note if one applies. Growth shows as a positive percentage.
+- With "Show previews in the file list" (General settings, File List section, on by default), each row starts with a 44-point [preview](GLOSSARY.md#results) slot:
+
+  | Row state | Slot |
+  | --- | --- |
+  | Waiting | Clock symbol |
+  | Processing | Progress indicator. With Reduce Motion, an ellipsis symbol. The trailing progress indicator is hidden. |
+  | Optimized | Thumbnail of the committed output |
+  | Skipped as already optimized with these settings | Thumbnail of the Export copy, or of the source without one, at 50% opacity. Gray circle until it loads or if it has no thumbnail. |
+  | Other Skipped, or Cancelled | Gray circle. Other skipped Export copies get no thumbnail. |
+  | Failed | Orange warning symbol |
+  | Optimized, but the output is missing or has no thumbnail | Gray info symbol with the tooltip "File no longer available" |
+
+  The issue text stays on the trailing side. Accessibility labels do not change. The thumbnail is hidden from accessibility. With the setting off, rows look as they did before previews.
 
 Open, drops on the window or the Dock, File Open, and Open With all use the same intake path.
 
@@ -35,7 +48,9 @@ Open, drops on the window or the Dock, File Open, and Open With all use the same
 
 ### Runs and focus
 
-- Progress and background notifications describe the current [Run](GLOSSARY.md#processing). The app sends a background notification only if the user allows notifications.
+- Progress and background notifications describe the current [Run](GLOSSARY.md#processing). The app sends a completion notification at the end of a Run only if the user allows notifications and the notifications setting is on.
+- "Only notify when Underpressured is in the background" is on by default. Then the app notifies only when it is not frontmost. When it is off, the app also shows the banner while frontmost. The setting is unavailable while notifications are off.
+- "Bounce the Dock icon when processing finishes" is off by default. When on, the app requests one informational Dock bounce at the end of each Run. macOS bounces only while the app is inactive. The setting does not depend on notification permission or the notifications setting.
 - The completion banner and its filters cover all result history, which can contain many Runs.
 - An admitted batch can move focus to the file list only if no other control has focus. An admission never takes focus from a preset editor or another control.
 
@@ -214,7 +229,8 @@ If the sandboxed app cannot write the remembered Export folder (for example, a f
 
 ### Cancellation
 
-- Cancel applies to the full queue. Waiting items cancel immediately. A processing item stops between stages. A codec call that already started finishes first.
+- Cancel applies to the full queue. Waiting and processing items cancel immediately. An item that is writing finishes its write and keeps its result if the write commits.
+- A codec call that already started cannot be interrupted. It finishes in the background, and the app discards its result. Its memory stays counted against the pixel budget until it returns, so new work can wait for it.
 - Cancellation removes temporary files. Completed items and committed outputs stay.
 - If the app cannot remove the source after a successful conversion, the result gets a note. The committed output stays.
 

@@ -34,7 +34,7 @@ public struct StageGate: Sendable {
         try await enter(stage)
     }
 
-    /// Call once before decoding with the pixel count. Wait for budget capacity. Throw after cancellation.
+    /// Call once before decoding with the codec's pixel cost. Wait for budget capacity. Throw after cancellation.
     /// Release the reservation when the Item finishes.
     public func reservePixels(_ pixels: Int) async throws(CancellationError) {
         try await reservePixels(pixels)
@@ -51,7 +51,7 @@ public actor Queue {
     private let pipeline: ItemPipeline
     /// Items running at once: the performance-core count in the app (§7.7).
     public let parallelism: Int
-    /// Limits decoded pixels in flight. An image above the budget runs alone.
+    /// Limits pixel-budget units in flight; each Item reserves its codec's `pixelCost`. An Item above the budget runs alone.
     public let pixelBudget: Int
     /// Allows about 3.6 GB at the measured peak of 30 bytes per source pixel.
     /// Fits ten 12 MP photos or two 48 MP images.
@@ -171,13 +171,20 @@ public actor Queue {
         return true
     }
 
-    /// Cancel Waiting Items immediately and Processing Items at the next stage boundary. Preserve finished Items.
+    /// Cancel Waiting Items and Processing Items immediately, except a Writing Item, which may still commit.
+    /// A cancelled Item's codec call runs to its end in the background. The Item keeps its slot and pixel
+    /// reservation until the call returns, so the queue execution interval lasts until that work drains.
+    /// Preserve finished Items.
     public func cancel() {
         while let id = waiting.popFirst() {
             work.waitingVisits += 1
             setState(.finished(.cancelled), itemID: id)
         }
         cancelRequested.formUnion(running)
+        // Once cancelRequested holds an Item, its next stage throws, so only a Writing Item can still commit.
+        for id in running where items[id]?.item.state != .processing(.writing) {
+            setState(.finished(.cancelled), itemID: id)
+        }
         // An Item waiting for pixels is at a stage boundary: it stops now.
         while let waiter = pixelWaiters.popFirst() { waiter.continuation.resume(returning: false) }
         reportIdleIfDone()

@@ -15,6 +15,35 @@ import UnderpressuredCore
         Presentation.row(for: item(path, .finished(outcome)))
     }
 
+    @Test func statusAndPreviewFollowTheItemState() {
+        let output = URL(filePath: "/out/a.jpg")
+        let waiting = Presentation.row(for: item("/tmp/a.jpg"))
+        #expect(waiting.status == .waiting && waiting.previewURL == nil)
+        let processing = Presentation.row(for: item("/tmp/a.jpg", .processing(.encoding)))
+        #expect(processing.status == .processing && processing.previewURL == nil)
+        let optimized = row(.optimized(Savings(originalBytes: 100, newBytes: 50), notes: [], output: output))
+        #expect(optimized.status == .optimized && optimized.previewURL == output)
+        let skipped = row(.skipped(.alreadyOptimal, notes: []))
+        #expect(skipped.status == .skipped && skipped.previewURL == nil)
+        let failed = row(.failed(.noPermission))
+        #expect(failed.status == .failed && failed.previewURL == nil)
+        let cancelled = row(.cancelled)
+        #expect(cancelled.status == .cancelled && cancelled.previewURL == nil)
+    }
+
+    @Test func skippedCopyIsOpenableButHasNoPreview() {
+        let copy = URL(filePath: "/out/a.jpg")
+        let r = row(.skipped(.alreadyOptimal, notes: [], output: copy))
+        #expect(r.openURL == copy)
+        #expect(r.previewURL == nil)
+    }
+
+    @Test func alreadyOptimizedSkipPreviewsItsCopyOrSource() {
+        let copy = URL(filePath: "/out/a.jpg")
+        #expect(row(.skipped(.alreadyOptimized, notes: [.copiedUnchanged], output: copy)).previewURL == copy)
+        #expect(row(.skipped(.alreadyOptimized, notes: [])).previewURL == URL(filePath: "/tmp/a.jpg"))
+    }
+
     @Test func looseFileHasNoFolderPath() {
         let r = Presentation.row(for: item("/tmp/a.jpg"))
         #expect(r.name == "a.jpg")

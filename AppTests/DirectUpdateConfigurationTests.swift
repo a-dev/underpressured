@@ -9,7 +9,7 @@ extension NativeAppTests {
         #expect(Bundle.main.object(forInfoDictionaryKey: "SUPublicEDKey") == nil)
         #expect(Bundle.main.object(forInfoDictionaryKey: "SUEnableAutomaticChecks") as? Bool == false)
         #expect(Bundle.main.object(forInfoDictionaryKey: "SUAllowsAutomaticUpdates") as? Bool == false)
-        #expect(DirectUpdateConfiguration.frameworkVersion == "2.10.0")
+        #expect(DirectUpdateConfiguration.frameworkVersion == "2.10.1")
     }
 
     @Test func directUpdaterPolicyRequiresFixtureOptIn() {

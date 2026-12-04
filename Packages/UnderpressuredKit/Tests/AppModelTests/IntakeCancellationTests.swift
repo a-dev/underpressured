@@ -83,7 +83,7 @@ struct IntakeCancellationTests {
 
         let heldOpen = Task { await model.open([URL(filePath: "/held.jpg")]) }
         await hold.waitUntilStarted()
-        #expect(model.quitDecision == .confirm(message: "Cancel scanning and any remaining images and quit?"))
+        #expect(model.quitDecision == .confirm(message: "Quit before all images are optimized?"))
 
         let quitting = Task { await model.cancelForQuit() }
         await quitting.value

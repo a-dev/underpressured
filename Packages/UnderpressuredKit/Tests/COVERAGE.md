@@ -15,7 +15,7 @@ See [Build and test](../../../docs/development.md#run-tests) for commands and su
 | Linear scheduler transition budget, once-only completion, terminal retirement and planner release | `UnderpressuredApplicationTests/ExecutionRetentionTests.swift` |
 | Actual volume case property; controlled collision policies for both case modes | `LocalFileSystemTests/LocalFileAccessTests.swift`, `UnderpressuredApplicationTests/RunReservationTests.swift`, `OutputPathPlannerTests.swift` |
 | Pipeline writes and output URLs | `UnderpressuredApplicationTests/PipelineTests.swift` |
-| Scheduling, cancellation, and memory admission | `UnderpressuredApplicationTests/QueueTests.swift`, `PixelBudgetTests.swift`, `MacPlatformTests/ParallelismTests.swift` |
+| Scheduling, cancellation (including immediate cancel of processing Items whose codec call keeps its slot and pixels until it returns), and memory admission | `UnderpressuredApplicationTests/QueueTests.swift`, `PixelBudgetTests.swift`, `MacPlatformTests/ParallelismTests.swift` |
 | Selection and openable files | `AppModelTests/SelectionTests.swift`, `ItemRowTests.swift` |
 | Progress delivery: shared manual clock, coalesced burst at the deadline before idle, immediate idle final state, and 10,000-item final counts | `AppModelTests/ThrottleTests.swift`, `ManualProgressTime.swift` |
 | Presentation and system services | `AppModelTests/`, `MacPlatformTests/` |

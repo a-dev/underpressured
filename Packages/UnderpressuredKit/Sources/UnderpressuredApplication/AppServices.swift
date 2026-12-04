@@ -2,7 +2,8 @@ import UnderpressuredCore
 import Foundation
 
 /// Scans URLs into Items outside the main actor. Tests can supply a closure.
-public typealias Intake = @Sendable (_ dropped: [URL], _ exportFolder: URL?, _ isActive: @Sendable (URL) -> Bool) -> ScanResult
+/// The scan runs on a Dispatch thread, where `Task.isCancelled` is always false; poll `isCancelled` instead.
+public typealias Intake = @Sendable (_ dropped: [URL], _ exportFolder: URL?, _ isCancelled: @Sendable () -> Bool) -> ScanResult
 
 /// Everything remembered across launches (spec §4.4). The Item list is not part of it.
 public struct AppSettings: Sendable, Hashable {
@@ -37,6 +38,12 @@ public protocol Notifier: AnyObject {
     func post(_ text: String)
 }
 
+/// Asks the user to look at the app when a Run ends; the macOS one bounces the Dock icon.
+@MainActor
+public protocol AttentionRequester: AnyObject {
+    func requestAttention()
+}
+
 /// Prevents idle system sleep while the Queue runs (spec §3.7); 5.10 supplies the IOKit one.
 @MainActor
 public protocol SleepPreventer: AnyObject {
@@ -61,6 +68,12 @@ public final class SilentNotifier: Notifier {
     public init() {}
     public func requestPermission() {}
     public func post(_ text: String) {}
+}
+
+@MainActor
+public final class SilentAttentionRequester: AttentionRequester {
+    public init() {}
+    public func requestAttention() {}
 }
 
 @MainActor

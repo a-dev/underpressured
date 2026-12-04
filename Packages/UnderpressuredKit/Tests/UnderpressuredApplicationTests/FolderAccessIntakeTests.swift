@@ -39,7 +39,7 @@ struct FolderAccessIntakeTests {
         }
         let session = ProcessingSession(
             queue: queue,
-            intake: { urls, export, isActive in Scanner(files: files).scan(urls, exportFolder: export, isActive: isActive) },
+            intake: { urls, export, isCancelled in Scanner(files: files).scan(urls, exportFolder: export, isCancelled: isCancelled) },
             folderAccess: access)
         session.onEvent = { event in
             switch event {

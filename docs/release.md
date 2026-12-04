@@ -20,6 +20,7 @@ The Release build settings and `scripts/release.py` use these values by default.
 4. Add an arm64-only Homebrew cask to the personal tap, with the version, SHA-256, DMG URL, macOS 27 minimum, and uninstall paths. Run `brew audit --cask --strict`.
 5. Do the [release build checks](#release-build-checks).
 6. Add the DMG and Homebrew install commands to the root README.
+7. For the Mac App Store version, upload the listing text and screenshots. See [the store listing](store/README.md#upload-at-release-time).
 
 ## Make a release candidate
 
@@ -52,7 +53,7 @@ For a real release, remove `--dry-run` and add `--acknowledgements-reviewed`. Wi
 - the Developer ID identity
 - a `notarytool` Keychain profile
 - a private key that matches the public key
-- the Sparkle 2.10.0 tools. Xcode puts them in `DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin`. For a different location, use `--sparkle-bin`.
+- the Sparkle 2.10.1 tools. Xcode puts them in `DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin`. For a different location, use `--sparkle-bin`.
 
 The script does these steps:
 

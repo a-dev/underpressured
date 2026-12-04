@@ -36,7 +36,12 @@ enum EncodePath: Sendable, Hashable, CaseIterable {
             let canRewrite = image.facts.format == .jpeg && !image.pixelsTransformed && image.sourceData != nil
             return canRewrite ? .jpegLosslessRewrite : .jpegVisuallyLossless
         case .png:
-            return plan.lossless || plan.quality.rawValue >= PNGPalette.losslessQuality ? .pngLossless : .pngPalette
+            return usesPalette(plan) ? .pngPalette : .pngLossless
         }
+    }
+
+    /// Whether the plan takes the palette search. Needs no pixels, so the budget can ask before decoding.
+    static func usesPalette(_ plan: EncodePlan) -> Bool {
+        plan.format == .png && !plan.lossless && plan.quality.rawValue < PNGPalette.losslessQuality
     }
 }

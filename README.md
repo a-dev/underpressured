@@ -4,7 +4,7 @@ Underpressured is a free, open-source Mac app that compresses, converts, and res
 
 Website: [underpressured.app](https://underpressured.app/)
 
-[Download the latest release](https://github.com/a-dev/underpressured/releases/latest) from GitHub. A Mac App Store version is coming soon. The app needs a Mac with Apple Silicon and macOS 27 or later.
+[Download the latest release](https://github.com/a-dev/underpressured/releases/latest) from GitHub, or get it on the [Mac App Store](https://apps.apple.com/app/underpressured/id6828201625). The app needs a Mac with Apple Silicon and macOS 27 or later.
 
 ## How it works
 

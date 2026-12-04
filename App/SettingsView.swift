@@ -28,6 +28,12 @@ struct GeneralSettingsView: View {
     @EnvironmentObject private var updates: DirectUpdater
     #endif
     @AppStorage(UserNotifier.enabledKey) private var notificationsEnabled = true
+    @AppStorage(AppPreferences.showsRowPreviews.key)
+    private var showsRowPreviews = AppPreferences.showsRowPreviews.defaultValue
+    @AppStorage(AppPreferences.bouncesDockOnFinish.key)
+    private var bouncesDockOnFinish = AppPreferences.bouncesDockOnFinish.defaultValue
+    @AppStorage(AppPreferences.notifiesOnlyInBackground.key)
+    private var notifiesOnlyInBackground = AppPreferences.notifiesOnlyInBackground.defaultValue
     #if DEBUG
     @State private var developerLanguage: String = {
         guard let bundleID = Bundle.main.bundleIdentifier,
@@ -60,6 +66,9 @@ struct GeneralSettingsView: View {
                     .onChange(of: notificationsEnabled) {
                         if notificationsEnabled { notifier.requestPermission() }
                     }
+                Toggle("Only notify when Underpressured is in the background", isOn: $notifiesOnlyInBackground)
+                    .disabled(!notificationsEnabled)
+                Toggle("Bounce the Dock icon when processing finishes", isOn: $bouncesDockOnFinish)
                 if notifier.authorizationStatus == .denied {
                     Text("Notifications are blocked in System Settings. Choose Notifications, then Underpressured, to allow them.")
                         .foregroundStyle(.secondary)
@@ -70,6 +79,14 @@ struct GeneralSettingsView: View {
                         .foregroundStyle(.secondary)
                     Button("Allow Notifications…") { notifier.requestPermission() }
                 }
+            }
+            Section {
+                Toggle(isOn: $showsRowPreviews) {
+                    Text("Show previews in the file list",
+                         comment: "Settings toggle: show a thumbnail or status symbol at the start of each file list row.")
+                }
+            } header: {
+                Text("File List", comment: "Settings section header for options about the list of processed files.")
             }
             Section("Presets") {
                 LabeledContent {
@@ -83,7 +100,7 @@ struct GeneralSettingsView: View {
                 Picker("App language", selection: $developerLanguage) {
                     Text("System default").tag("system")
                     ForEach(["en", "es", "pt-BR", "de", "fr", "ar", "ja", "zh-Hans"], id: \.self) { identifier in
-                        Text(verbatim: Locale(identifier: identifier).localizedString(forIdentifier: identifier) ?? identifier)
+                        Text(verbatim: menuLanguageName(identifier))
                             .tag(identifier)
                     }
                 }
@@ -93,9 +110,8 @@ struct GeneralSettingsView: View {
                     } else {
                         UserDefaults.standard.set([developerLanguage], forKey: "AppleLanguages")
                     }
+                    AppDelegate.relaunch()
                 }
-                Text("Quit and reopen the app to apply the language change.")
-                    .foregroundStyle(.secondary)
             }
             #endif
             #if DIRECT_DISTRIBUTION
@@ -118,6 +134,16 @@ struct GeneralSettingsView: View {
             Text("Your presets will be removed and replaced with the defaults. You can't undo this.")
         }
     }
+
+    #if DEBUG
+    /// Names each language in itself. Spanish, Portuguese and French lowercase language names in
+    /// running text, but a menu item starts a line, so its first letter is capitalized.
+    private func menuLanguageName(_ identifier: String) -> String {
+        let locale = Locale(identifier: identifier)
+        let name = locale.localizedString(forIdentifier: identifier) ?? identifier
+        return name.prefix(1).uppercased(with: locale) + name.dropFirst()
+    }
+    #endif
 
     private func openNotificationSettings() {
         let settings = NSWorkspace.shared

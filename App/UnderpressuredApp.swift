@@ -25,19 +25,54 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Quitting during a run asks first; confirming cancels and then quits (§3.7).
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         #if DIRECT_DISTRIBUTION
-        if updates.postponeTermination({ NSApp.reply(toApplicationShouldTerminate: $0) }) {
+        if updates.postponeTermination({ Self.replyToTermination($0) }) {
             return .terminateLater
         }
         #endif
         guard let model, case .confirm(let message) = model.quitDecision else { return .terminateNow }
         let alert = Self.quitAlert(message: message)
-        guard Self.runQuitAlert(alert) == .alertFirstButtonReturn else { return .terminateCancel }
+        guard Self.runQuitAlert(alert) == .alertFirstButtonReturn else {
+            #if DEBUG
+            Self.relaunchesAfterQuit = false
+            #endif
+            return .terminateCancel
+        }
         Task { @MainActor in
             await model.cancelForQuit()
-            NSApp.reply(toApplicationShouldTerminate: true)
+            Self.replyToTermination(true)
         }
         return .terminateLater
     }
+
+    private static func replyToTermination(_ allowed: Bool) {
+        #if DEBUG
+        if !allowed { relaunchesAfterQuit = false }
+        #endif
+        NSApp.reply(toApplicationShouldTerminate: allowed)
+    }
+
+    #if DEBUG
+    private static var relaunchesAfterQuit = false
+
+    /// Debug builds only: quits through the normal path, so an unfinished run still asks first, then
+    /// opens a new instance. Language changes need a fresh process to load the new localization.
+    static func relaunch() {
+        relaunchesAfterQuit = true
+        NSApp.terminate(nil)
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        guard Self.relaunchesAfterQuit else { return }
+        let configuration = NSWorkspace.OpenConfiguration()
+        configuration.createsNewApplicationInstance = true
+        // Wait for Launch Services to accept the request; the process exits as soon as this returns.
+        let requested = DispatchSemaphore(value: 0)
+        NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: configuration) { _, _ in
+            requested.signal()
+        }
+        _ = requested.wait(timeout: .now() + 5)
+    }
+    #endif
 
     /// Return confirms the requested quit; Escape and Command-period keep the run alive.
     static func quitAlert(message: String) -> NSAlert {

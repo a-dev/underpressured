@@ -169,7 +169,7 @@ struct QueueTests {
         await queue.enqueue(batch("a.jpg", "b.jpg"))
         await codec.waitUntilStarted(.decode)
         await queue.cancel()
-        #expect(await states(queue) == [.processing(.decoding)])
+        #expect(await states(queue) == [], "the processing Item finishes as Cancelled without waiting for its codec call")
 
         codec.release(.decode)
         let seen = await untilIdle(&events)
@@ -208,6 +208,50 @@ struct QueueTests {
         var history = QueueEventHistory()
         history.apply(seen)
         #expect(states(history) == [.finished(.cancelled)])
+    }
+
+    @Test func cancelFinishesProcessingItemBeforeItsCodecCallReturns_spec7_6() async {
+        let queue = makeQueue()
+        var events = queue.events.makeAsyncIterator()
+        codec.hold(.encode)
+        await queue.enqueue(batch("a.jpg"))
+        await codec.waitUntilStarted(.encode)
+        await queue.cancel()
+
+        var history = QueueEventHistory()
+        while let event = await events.next() {
+            history.apply(event)
+            if states(history) == [.finished(.cancelled)] { break }
+        }
+        #expect((await queue.diagnostics).hasExecutionContext, "the execution interval lasts until the call returns")
+
+        codec.release(.encode)
+        let rest = await untilIdle(&events)
+        #expect(rest.last == .idle)
+        #expect(!rest.contains { if case .itemChanged = $0 { true } else { false } }, "the discarded result publishes nothing")
+        let retained = await queue.diagnostics
+        #expect(retained.items == 0 && retained.batches == 0 && retained.activeSources == 0)
+        #expect(!retained.hasExecutionContext && retained.work.finishes == 1)
+        #expect(await queue.pixelsInFlight == 0)
+    }
+
+    @Test func dropAfterCancelRunsBesideAbandonedCodecCall_spec7_6() async {
+        let queue = makeQueue(parallelism: 2)
+        var events = queue.events.makeAsyncIterator()
+        codec.hold(.encode)
+        await queue.enqueue(batch("a.jpg"))
+        await codec.waitUntilStarted(.encode)
+        await queue.cancel()
+        await queue.enqueue(batch("a.jpg"))
+        await codec.waitUntilStarted(.encode, count: 2)
+        codec.release(.encode)
+        var history = QueueEventHistory()
+        history.apply(await untilIdle(&events))
+
+        let after = states(history)
+        #expect(after.first == .finished(.cancelled))
+        #expect(after.count == 2 && isOptimized(after[1]), "the same source can run again at once")
+        #expect(await queue.pixelsInFlight == 0)
     }
 
     @Test func finishedItemsStayFinishedOnCancel_spec7_6() async {

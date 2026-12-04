@@ -1,6 +1,6 @@
 # Translations
 
-English is the source language. The app also has Spanish, Brazilian Portuguese, German, French, Arabic, Japanese, and Simplified Chinese. AI tools wrote these seven translations. No native speaker reviewed them yet. A catalog entry with the state `translated` only means that the text exists.
+English is the source language. The app also has Spanish, Brazilian Portuguese, German, French, Arabic, Japanese, and Simplified Chinese.
 
 To help, open a [GitHub issue](https://github.com/a-dev/underpressured/issues/new?title=Translation%20contribution), send a pull request, or email [support@underpressured.app](mailto:support@underpressured.app). Tell us your language or region, and if you are a native speaker or fluent.
 
@@ -11,7 +11,7 @@ To help, open a [GitHub issue](https://github.com/a-dev/underpressured/issues/ne
 | [`App/Localizable.xcstrings`](../App/Localizable.xcstrings) | App menus, Settings, and support text |
 | [`AppModel/Resources/Localizable.xcstrings`](../Packages/UnderpressuredKit/Sources/AppModel/Resources/Localizable.xcstrings) | Results, presets, and accessibility speech |
 
-The key is the English text. Each entry has a translator comment. Read the comment first. Do not change the sentinel entries `localization.app-bundle-check` and `localization.bundle-check`.
+The key is the English text. Each entry has a translator comment. Read the comment first. Do not change the sentinel entries `localization.app-bundle-check` and `localization.bundle-check`. Each value names its own language, and the localization tests check the exact value for each language.
 
 Do not translate `Underpressured`, JPEG, PNG, shortcuts, or technical identifiers. Use the macOS names for system sections in your language.
 
@@ -56,28 +56,3 @@ To make current screenshots, use the [checks](#checks).
 
 - `python3 scripts/check-localization.py` checks the catalogs.
 - `scripts/check-localized-ui.sh` makes screenshots of the UI in each language.
-
-## Translation review
-
-For each language, complete these checks on a real Mac:
-
-- [ ] Review both catalogs in context, including menus, Settings, errors, results, and VoiceOver speech. Follow the translator comments and [terms](#terms).
-- [ ] Check placeholders, units, plural forms, and filenames and paths. For Arabic, check right-to-left layout and mixed-direction text.
-- [ ] Switch the app language in System Settings and relaunch. Check dialogs, notifications, About, help, and layout for wrapping or truncation.
-- [ ] Run the [checks](#checks). After corrections, recheck layout and VoiceOver. Record the commit, macOS version, results, and any checks you could not complete.
-
-## Review status
-
-A language is "reviewed" only when a native or fluent reviewer completes the [translation review](#translation-review), and all findings are resolved. Record the reviewer's name (with their agreement), fluency, date, scope, and issue or PR links. Mark each finding as corrected, declined with a reason, or open.
-
-All seven languages need a review. No reviewer is recorded yet.
-
-| Language | What to check |
-| --- | --- |
-| Spanish (`es`) | Check regional neutrality, "preajuste," and wording for non-image files. |
-| Brazilian Portuguese (`pt-BR`) | Check Brazilian usage for "predefinição" and verbs for export, optimization, and Trash. |
-| German (`de`) | Check "Voreinstellung," "Skalierungsregel," and macOS section names. |
-| French (`fr`) | Check agreement, "préréglage," and macOS section names. |
-| Arabic (`ar`) | Check agreement, all plural forms (including parenthetical counts), mixed filename speech, and visually lossless wording. |
-| Japanese (`ja`) | Check natural image-processing terms and the distinction between source file and original format. |
-| Simplified Chinese (`zh-Hans`) | Check image-processing terms, menu verbs, and accessibility speech. |

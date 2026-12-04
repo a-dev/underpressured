@@ -22,7 +22,7 @@ Package paths are relative to `Packages/UnderpressuredKit/Sources/`.
 | `AppModel/` | Observable UI state, preset interactions, selection, localization, and undo |
 | `LocalFileSystem/` | File operations, content type detection, and optimization-mark storage |
 | `ImageEngine/` | ImageIO transforms, native codec wrappers, JPEG rewrite, and PNG palette search |
-| `MacPlatform/` | Saved settings, notifications, sleep prevention, and processor detection |
+| `MacPlatform/` | Saved settings, presentation preferences (`AppPreferences`), notifications, Dock attention (`DockAttentionRequester`), row thumbnails (`ThumbnailProvider`), sleep prevention, and processor detection |
 | `SoakHarness/` | Executable for the soak and performance scripts |
 
 Other locations:
@@ -53,6 +53,7 @@ An arrow means "imports". ImageEngine also imports the native codec targets.
 - Core must not use files, UserDefaults, system probes, codec code, or task scheduling.
 - Application defines the ports and the platform-service contracts.
 - Adapters must not import AppModel.
+- `AttentionRequester` (in `AppServices.swift`) is the port for Dock attention at the end of a Run. `SilentAttentionRequester` is the default. MacPlatform's `DockAttentionRequester` implements it and checks the `bouncesDockOnFinish` preference itself, so AppModel only says that a Run finished.
 - Presentation gives the localized notification and sleep-prevention text to Application through its contracts.
 
 `scripts/check-architecture.py` checks target dependencies, source locations, and imports. Import checks cannot prove correct ownership, so also review public APIs and effects.
@@ -87,6 +88,7 @@ A [Run](GLOSSARY.md#processing) and a queue execution interval are different lif
 Coordination:
 
 - ProcessingSession owns cancellation generations. It ignores scan results that arrive after a cancellation.
+- The scan runs on a Dispatch thread, where `Task.isCancelled` is always false. Cancel reaches it through the `isCancelled` closure that `Intake` receives, and the Scanner stops at its next filesystem call.
 - An exclusive idle reservation locks intake at once. It stays until an explicit release. Quit and update installation use this reservation.
 - AppModel combines row updates into 100 ms intervals. The first event and queue idle apply immediately. At the end of a Run, the final rows apply before the summary or notification.
 
@@ -94,7 +96,8 @@ Resources:
 
 - Parallel work uses the performance-core count. If that is not available, it uses the active processor count.
 - The default pixel budget is 120 megapixels. Pixel reservations are first in, first out. An image larger than the budget processes alone.
-- Codec work runs outside the caller's task. Cancellation stops processing between stages.
+- One budget unit allows about 30 bytes of peak memory. Before decoding, Pipeline asks the `ImageCodec` port for the Item's `pixelCost`; Queue only accounts for it. The default is the source pixel count. ImageEngine adds 5 units per output pixel for the PNG palette search, because SSIMULACRA2 scoring peaks at about 152 bytes per pixel. Measured peaks: JPEG about 10, lossless PNG about 13, and palette PNG about 170 bytes per source pixel.
+- Codec work runs outside the caller's task, and oxipng has no cancellation API. Cancel finishes every Item that is not Writing at once. Its Pipeline task stops at the next stage boundary and publishes nothing. Queue keeps that Item's parallel slot and pixel reservation until the task returns, so the queue execution interval outlives the Run's visible end. Quit does not wait for that work.
 - If a native codec fails, ImageIO is used only if it meets the requested fidelity.
 
 ## Files
@@ -122,6 +125,8 @@ The `FolderAccess` port asks the user for folder access. [Destination](SPEC.md#f
 - LocalFileSystem owns the versioned JSON and the optimization-mark extended attributes. Application commit tokens keep the expected mark bytes without reading them.
 - Keep stored keys, preset IDs, order, starter identifiers, old defaults, and compatible mark payloads.
 - Batch and item execution state is not saved.
+- `AppPreferences` holds presentation preferences as plain `UserDefaults` Bool keys: `showsRowPreviews` (default on), `bouncesDockOnFinish` (default off), and `notifiesOnlyInBackground` (default on). They change no image-processing rule, so they stay out of the domain `AppSettings` and its store. Presentation owns their meaning: views read them with `@AppStorage`, and `AppWiring` passes `notifiesOnlyInBackground` to AppModel as a closure. A missing or non-Bool value reads as the default.
+- `ThumbnailProvider` asks Quick Look for thumbnails only after a row is Optimized, so in Replace originals the commit is done. Quick Look renders out of process, off the Queue and outside the pixel budget. The cache key includes the file's modification date, so a new output at the same path gets a new thumbnail.
 
 ## Native dependencies
 
@@ -129,3 +134,4 @@ The `FolderAccess` port asks the user for folder access. [Destination](SPEC.md#f
 - The build stamp includes native sources and dependency inputs. Framework headers go in each module directory.
 - cbindgen makes `rust/up-codecs/include/up_codecs.h`. Commit the header when its API changes.
 - Free jpegli buffers with `upj_buffer_free`. Free Rust buffers with `up_buffer_free`.
+- `up-codecs` must build with `panic = "unwind"`. Its `catch_unwind` guard turns a codec panic into `UP_PANIC`; under `panic = "abort"` the panic would end the app. A `compile_error!` in `lib.rs` refuses an abort build.

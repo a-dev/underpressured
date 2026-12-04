@@ -14,7 +14,7 @@ set -euo pipefail
 
 # ---- Pins ---------------------------------------------------------------
 JPEGLI_REPO=https://github.com/google/jpegli          # no release tags; pinned by commit
-JPEGLI_COMMIT=031a0077f5799a6041004267fc12b956c1f52a20
+JPEGLI_COMMIT=c7d342c25d3587ac0110c915989ad94f414b6c8d
 DEPLOYMENT_TARGET=27.0
 # -------------------------------------------------------------------------
 

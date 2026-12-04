@@ -166,6 +166,26 @@ struct PixelBudgetTests {
         await untilIdle(queue)
     }
 
+    @Test func cancelledItemKeepsPixelsUntilItsWorkReturns_spec7_6() async {
+        let queue = makeQueue(budget: 100)
+        await enqueueInOrder(queue, "100")
+        await queue.cancel()
+        #expect(await queue.snapshot.isEmpty, "the Item finished as Cancelled")
+
+        await enqueueInOrder(queue, "50")
+        #expect(admissions.order == ["100"], "the new Item waits for the abandoned Item's pixels")
+        #expect(await queue.pixelsInFlight == 100)
+
+        admissions.release("100")
+        await admissions.waitUntilAdmitted("50")
+        admissions.release("50")
+        let history = await untilIdle(queue)
+        let states = history.batches.flatMap { $0.items.map(\.state) }
+        #expect(states.first == .finished(.cancelled))
+        #expect(admissions.peak <= 100)
+        #expect(await queue.pixelsInFlight == 0)
+    }
+
     @Test func cancelStopsItemsWaitingForPixels_spec7_6() async {
         let queue = makeQueue(budget: 100)
         await enqueueInOrder(queue, "100", "50")

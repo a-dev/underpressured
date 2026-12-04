@@ -272,4 +272,23 @@ extension NativeAppTests {
         #expect(String(localized: "localization.app-bundle-check", bundle: .main, locale: Locale(identifier: "en")) == "English app resources")
         #expect(String(localized: "localization.app-bundle-check", bundle: .main, locale: Locale(identifier: "ko-KR")) == "English app resources")
     }
+
+    // Each value names its own language, so a sentinel copied from another catalog fails here.
+    static let appBundleCheck = [
+        "es": "Recursos de la app en español",
+        "pt-BR": "Recursos do app em português brasileiro",
+        "de": "Deutsche App-Ressourcen",
+        "fr": "Ressources de l’app en français",
+        "ar": "موارد التطبيق العربية",
+        "ja": "日本語アプリリソース",
+        "zh-Hans": "简体中文应用资源",
+    ]
+
+    @Test(arguments: ["es", "pt-BR", "de", "fr", "ar", "ja", "zh-Hans"])
+    func appSentinelNamesItsOwnLanguage(language: String) throws {
+        let path = try #require(Bundle.main.path(forResource: language, ofType: "lproj"))
+        let bundle = try #require(Bundle(path: path))
+        let probe = bundle.localizedString(forKey: "localization.app-bundle-check", value: nil, table: nil)
+        #expect(probe == Self.appBundleCheck[language])
+    }
 }

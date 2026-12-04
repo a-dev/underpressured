@@ -70,25 +70,26 @@ public struct Pipeline<Codec: ImageCodec>: Sendable {
             return try await copyUnchangedIfExporting(.alreadyOptimized, item, batch, source, resolved, executionContext: executionContext, gate: gate)
         }
 
-        // Step 2: decode, once the pixel budget has room (§7.7).
+        // Step 2: decode, once the pixel budget has room for this Item's cost (§7.7).
         try await enter(.decoding, gate)
-        do { try await gate.reservePixels(info.pixelWidth * info.pixelHeight) } catch { throw .cancelled }
+        let transformPlan = TransformPlan(
+            resizeRule: batch.settings.resizeRule, flattenOntoWhite: resolved.flattensTransparencyOntoWhite)
+        let encodePlan = EncodePlan(
+            format: resolved, quality: batch.settings.quality, lossless: batch.settings.lossless,
+            keepMetadata: batch.settings.keepMetadata)
+        let cost = codec.pixelCost(of: info, transform: transformPlan, encode: encodePlan)
+        do { try await gate.reservePixels(cost) } catch { throw .cancelled }
         let decoded = try await codecCall { () async throws(CodecError) in try await codec.decode(source.data) }
 
         // Steps 3–5: plan the output, then transform the pixels.
         try await enter(.transforming, gate)
         let plan = try planOutput(item, batch, sourceFormat: info.format, resolved: resolved, executionContext: executionContext)
-        let transformPlan = TransformPlan(
-            resizeRule: batch.settings.resizeRule, flattenOntoWhite: resolved.flattensTransparencyOntoWhite)
         let transformed = try await codecCall { () async throws(CodecError) in
             try await codec.transform(decoded, transformPlan)
         }
 
         // Steps 6–7: metadata and encode, into memory.
         try await enter(.encoding, gate)
-        let encodePlan = EncodePlan(
-            format: resolved, quality: batch.settings.quality, lossless: batch.settings.lossless,
-            keepMetadata: batch.settings.keepMetadata)
         let encoded = try await codecCall { () async throws(CodecError) in
             try await codec.encode(transformed, encodePlan)
         }

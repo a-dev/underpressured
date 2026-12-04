@@ -1,23 +1,72 @@
 {
-  "version": 1,
   "skills": {
     "changelog-automation": {
-      "source": "wshobson/agents",
-      "sourceType": "github",
+      "computedHash": "01e8c2b9e3976c4f023f510be86ed89b085a71de343a84cd0836a1da8077344e",
       "skillPath": "plugins/documentation-generation/skills/changelog-automation/SKILL.md",
-      "computedHash": "b1dbf331730361654b2d50f6750c8bf055e8d3cd454f03496c87e87c5497d27c"
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "humaniseur-fr": {
+      "commit": "e5d716ee487337a59875121469094e8fa0e84fbe",
+      "computedHash": "dfb3e52bbe43b0bcedaf87de4d37679dd8d8d5d4435868dd471201eaebf24958",
+      "skillPath": "skills/humaniseur-fr/SKILL.md",
+      "source": "samber/cc-skills",
+      "sourceType": "github"
+    },
+    "humanizer-ar-msa": {
+      "commit": "2c9d4fbe3e0086d373b59bfebc9556082275cf62",
+      "computedHash": "c6ea9790bfd28c0abaa6eb6e3f9cedeb104b43ce651a586014f68e312efe1fb2",
+      "skillPath": "skills/humanizer-ar-msa/SKILL.md",
+      "source": "OthmanAdi/humanizer-semitic",
+      "sourceType": "github"
+    },
+    "humanizer-de": {
+      "commit": "0d6f4f9e93ae6475eb4a7a7b3b2da8687ff12158",
+      "computedHash": "3384cef4ec2bf405fba01f4980235b76c92ccde0534c0c5614cecccd2589a540",
+      "skillPath": "SKILL.md",
+      "source": "marmbiz/humanizer-de",
+      "sourceType": "github"
+    },
+    "humanizer-es": {
+      "commit": "b87ab524174b433b1abb37ba346e2b0e08e52758",
+      "computedHash": "ddba216c99ae7052a969e4900232c95f5279c472e829978aaa87b2544d0e80a4",
+      "skillPath": "SKILL.md",
+      "source": "jaimeberdejo/humanizer-es",
+      "sourceType": "github"
+    },
+    "humanizer-ja": {
+      "commit": "a1e343696e43aa50e7218891f3319ab22cde3464",
+      "computedHash": "8892610bf6ea7dff28e97be9136b35043c6b7bb687c3d2a336e0587a94c3d5ee",
+      "skillPath": "SKILL.md",
+      "source": "gonta223/humanizer-ja",
+      "sourceType": "github"
+    },
+    "humanizer-pt-br": {
+      "commit": "ada3599ae2732725585f1d93770eeae98c922ff0",
+      "computedHash": "0b9503d639c1496d0007a7b472f1521a1ac11463a439bbfc0c68c92f55f8363d",
+      "skillPath": "SKILL.md",
+      "source": "mackswendhell/humanizer-pt-br",
+      "sourceType": "github"
+    },
+    "humanizer-zh": {
+      "commit": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
+      "computedHash": "19fe06f48c6c540268b33c3f88b26439506fa4186d1c0b27fda57acb3876dd66",
+      "skillPath": "SKILL.md",
+      "source": "op7418/Humanizer-zh",
+      "sourceType": "github"
     },
     "macos-design-guidelines": {
-      "source": "ehmo/platform-design-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/macos/SKILL.md",
-      "computedHash": "fdbeb208feb60e5ed08226e4e1e714eade6cfe6530ad27c792992823de63ca0d"
+      "source": "ehmo/platform-design-skills",
+      "sourceType": "github"
     },
     "macos-development": {
-      "source": "rshankras/claude-code-apple-skills",
-      "sourceType": "github",
+      "computedHash": "388d0300eea7c8eb03ff1d4a1ac5e0d8846cd131494b8537c699683b778b20cd",
       "skillPath": "skills/macos/SKILL.md",
-      "computedHash": "294b31742ef3f87e13859714c402081845eaebd52e4691c716f5ed38c4013936"
+      "source": "rshankras/claude-code-apple-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
