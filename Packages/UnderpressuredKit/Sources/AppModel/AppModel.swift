@@ -115,6 +115,7 @@ public final class AppModel {
     @ObservationIgnored private let notifier: any Notifier
     @ObservationIgnored private let sleepPreventer: any SleepPreventer
     @ObservationIgnored private let isFrontmost: @MainActor () -> Bool
+    @ObservationIgnored private let notifiesOnlyInBackground: @MainActor () -> Bool
     @ObservationIgnored private let fileExists: (URL) -> Bool
     @ObservationIgnored private var delayedFlush: Task<Void, Never>?
     /// Queue events wait here until the next throttled presentation flush (§7.7).
@@ -128,12 +129,14 @@ public final class AppModel {
         notifier: any Notifier = SilentNotifier(),
         sleepPreventer: any SleepPreventer = NoSleepPreventer(),
         isFrontmost: @escaping @MainActor () -> Bool = { true },
+        notifiesOnlyInBackground: @escaping @MainActor () -> Bool = { true },
         fileExists: @escaping (URL) -> Bool = { FileManager.default.fileExists(atPath: $0.path) },
         folderAccess: any FolderAccess = UnrestrictedFolderAccess(),
         updateInterval: Duration = .milliseconds(100)
     ) {
         self.init(queue: queue, intake: intake, settingsStore: settingsStore,
                   notifier: notifier, sleepPreventer: sleepPreventer, isFrontmost: isFrontmost,
+                  notifiesOnlyInBackground: notifiesOnlyInBackground,
                   fileExists: fileExists, folderAccess: folderAccess, updateInterval: updateInterval,
                   progressTime: ContinuousProgressTime())
     }
@@ -144,6 +147,7 @@ public final class AppModel {
         notifier: any Notifier = SilentNotifier(),
         sleepPreventer: any SleepPreventer = NoSleepPreventer(),
         isFrontmost: @escaping @MainActor () -> Bool = { true },
+        notifiesOnlyInBackground: @escaping @MainActor () -> Bool = { true },
         fileExists: @escaping (URL) -> Bool = { FileManager.default.fileExists(atPath: $0.path) },
         folderAccess: any FolderAccess = UnrestrictedFolderAccess(),
         updateInterval: Duration = .milliseconds(100),
@@ -155,6 +159,7 @@ public final class AppModel {
         self.notifier = notifier
         self.sleepPreventer = sleepPreventer
         self.isFrontmost = isFrontmost
+        self.notifiesOnlyInBackground = notifiesOnlyInBackground
         self.fileExists = fileExists
         let settings = settingsStore.load() ?? .initial
         presets = settings.presets
@@ -298,7 +303,7 @@ public final class AppModel {
     private func runFinished() {
         guard let summary = runSummary else { return }
         showsBanner = true
-        if !isFrontmost() {
+        if !isFrontmost() || !notifiesOnlyInBackground() {
             notifier.post(Presentation.banner(summary, filter: nil).text)
         }
     }

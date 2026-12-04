@@ -23,6 +23,7 @@ enum AppWiring {
             notifier: UserNotifier(),
             sleepPreventer: PowerAssertionSleepPreventer(),
             isFrontmost: { NSApp.isActive },
+            notifiesOnlyInBackground: { AppPreferences.notifiesOnlyInBackground.value() },
             folderAccess: FolderAccessPanel())
     }
 }

@@ -44,3 +44,10 @@ import UserNotifications
         #expect(notifier.authorizationStatus == .authorized)
     }
 }
+
+@Suite struct ForegroundPresentationDelegateTests {
+    @Test func presentsBannerAndSound() {
+        let delegate: any UNUserNotificationCenterDelegate = ForegroundPresentationDelegate()
+        #expect(delegate.responds(to: #selector(UNUserNotificationCenterDelegate.userNotificationCenter(_:willPresent:withCompletionHandler:))))
+    }
+}

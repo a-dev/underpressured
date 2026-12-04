@@ -28,6 +28,8 @@ struct GeneralSettingsView: View {
     @EnvironmentObject private var updates: DirectUpdater
     #endif
     @AppStorage(UserNotifier.enabledKey) private var notificationsEnabled = true
+    @AppStorage(AppPreferences.notifiesOnlyInBackground.key)
+    private var notifiesOnlyInBackground = AppPreferences.notifiesOnlyInBackground.defaultValue
     #if DEBUG
     @State private var developerLanguage: String = {
         guard let bundleID = Bundle.main.bundleIdentifier,
@@ -60,6 +62,8 @@ struct GeneralSettingsView: View {
                     .onChange(of: notificationsEnabled) {
                         if notificationsEnabled { notifier.requestPermission() }
                     }
+                Toggle("Only notify when Underpressured is in the background", isOn: $notifiesOnlyInBackground)
+                    .disabled(!notificationsEnabled)
                 if notifier.authorizationStatus == .denied {
                     Text("Notifications are blocked in System Settings. Choose Notifications, then Underpressured, to allow them.")
                         .foregroundStyle(.secondary)

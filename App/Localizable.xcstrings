@@ -2173,6 +2173,17 @@
         }
       }
     },
+    "Only notify when Underpressured is in the background" : {
+      "comment" : "Settings toggle in the Notifications section. When off, the completion notification also appears while the app is frontmost.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only notify when Underpressured is in the background"
+          }
+        }
+      }
+    },
     "Open Notification Settings…" : {
       "comment" : "App interface label or action. Match the platform terminology and keep action verbs concise.",
       "localizations" : {
