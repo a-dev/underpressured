@@ -213,6 +213,20 @@ Prepare completed, skipped, failed, and unavailable rows, several presets, a 70-
 | Quit or close during processing. Test Escape, Command-period, and Return one at a time. | Escape and Command-period keep processing. Return cancels and quits after the queue is idle. |
 
 
+### Row previews, Dock bounce, and notifications
+
+All checks are pending until a person records a result.
+
+| Check | Expected result |
+| --- | --- |
+| Turn previews on. Process 100 or more files and scroll the list. | Scrolling stays smooth. Record whether 44 points looks right or 32 points is better. |
+| Process a file with Replace originals, then process it again with other settings. | The thumbnail updates to the new output. |
+| Delete an output in Finder, then relaunch or make the row draw again. | The slot shows the gray info symbol with the tooltip "File no longer available". |
+| Turn on Reduce Motion. Process a large file. | The processing row shows the ellipsis symbol in the leading slot. |
+| Turn on the Dock bounce. Finish a Run with the app in the background, then with the app frontmost. | One bounce in the background. No bounce while frontmost. |
+| Turn off "Only notify when Underpressured is in the background". Finish a Run with the app frontmost. | The completion banner shows. |
+| Examine previews in Arabic, with VoiceOver. | The slot is on the right edge. VoiceOver row labels are the same as with previews off. |
+
 ## Sandboxed app checks
 
 Use a signed `UnderpressuredUpdaterFree` build. Package tests run without the App Sandbox, so they cannot show sandbox denials. Record the commit, macOS version, reviewer, date, and result. All checks are pending until a person records a result.

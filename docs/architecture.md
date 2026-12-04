@@ -22,7 +22,7 @@ Package paths are relative to `Packages/UnderpressuredKit/Sources/`.
 | `AppModel/` | Observable UI state, preset interactions, selection, localization, and undo |
 | `LocalFileSystem/` | File operations, content type detection, and optimization-mark storage |
 | `ImageEngine/` | ImageIO transforms, native codec wrappers, JPEG rewrite, and PNG palette search |
-| `MacPlatform/` | Saved settings, notifications, sleep prevention, and processor detection |
+| `MacPlatform/` | Saved settings, presentation preferences (`AppPreferences`), notifications, Dock attention (`DockAttentionRequester`), row thumbnails (`ThumbnailProvider`), sleep prevention, and processor detection |
 | `SoakHarness/` | Executable for the soak and performance scripts |
 
 Other locations:
@@ -53,6 +53,7 @@ An arrow means "imports". ImageEngine also imports the native codec targets.
 - Core must not use files, UserDefaults, system probes, codec code, or task scheduling.
 - Application defines the ports and the platform-service contracts.
 - Adapters must not import AppModel.
+- `AttentionRequester` (in `AppServices.swift`) is the port for Dock attention at the end of a Run. `SilentAttentionRequester` is the default. MacPlatform's `DockAttentionRequester` implements it and checks the `bouncesDockOnFinish` preference itself, so AppModel only says that a Run finished.
 - Presentation gives the localized notification and sleep-prevention text to Application through its contracts.
 
 `scripts/check-architecture.py` checks target dependencies, source locations, and imports. Import checks cannot prove correct ownership, so also review public APIs and effects.
@@ -122,6 +123,8 @@ The `FolderAccess` port asks the user for folder access. [Destination](SPEC.md#f
 - LocalFileSystem owns the versioned JSON and the optimization-mark extended attributes. Application commit tokens keep the expected mark bytes without reading them.
 - Keep stored keys, preset IDs, order, starter identifiers, old defaults, and compatible mark payloads.
 - Batch and item execution state is not saved.
+- `AppPreferences` holds presentation preferences as plain `UserDefaults` Bool keys: `showsRowPreviews` (default on), `bouncesDockOnFinish` (default off), and `notifiesOnlyInBackground` (default on). They change no image-processing rule, so they stay out of the domain `AppSettings` and its store. Presentation owns their meaning: views read them with `@AppStorage`, and `AppWiring` passes `notifiesOnlyInBackground` to AppModel as a closure. A missing or non-Bool value reads as the default.
+- `ThumbnailProvider` asks Quick Look for thumbnails only after a row is Optimized, so in Replace originals the commit is done. Quick Look renders out of process, off the Queue and outside the pixel budget. The cache key includes the file's modification date, so a new output at the same path gets a new thumbnail.
 
 ## Native dependencies
 
