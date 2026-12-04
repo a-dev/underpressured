@@ -1920,59 +1920,6 @@
         }
       }
     },
-    "Cancel scanning and any remaining images and quit?" : {
-      "comment" : "Quit confirmation while scanning files.",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "هل تريد إلغاء الفحص وأي صور متبقية ثم الإنهاء؟"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scanvorgang und alle verbleibenden Bilder abbrechen und beenden?"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel scanning and any remaining images and quit?"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Cancelar el análisis y el procesamiento de las imágenes restantes y salir?"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Annuler l’analyse et le traitement des images restantes, puis quitter ?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "スキャンと残りの画像処理をキャンセルして終了しますか？"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancelar a verificação e as imagens restantes e sair?"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消扫描和剩余图像处理并退出？"
-          }
-        }
-      }
-    },
     "Cancelled" : {
       "comment" : "Image processing state shown in the result list.",
       "localizations" : {
@@ -5364,6 +5311,59 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quick Look"
+          }
+        }
+      }
+    },
+    "quit.intake" : {
+      "comment" : "Quit confirmation while dropped files and folders are still being added.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد الإنهاء قبل تحسين كل الصور؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beenden, bevor alle Bilder optimiert sind?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit before all images are optimized?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Salir antes de optimizar todas las imágenes?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter avant que toutes les images soient optimisées ?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべての画像の最適化が終わる前に終了しますか？"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sair antes de otimizar todas as imagens?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要在所有图像优化完成前退出吗？"
           }
         }
       }

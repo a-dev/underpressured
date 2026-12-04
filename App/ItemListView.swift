@@ -233,7 +233,8 @@ private struct ItemRowView: View {
     }
 }
 
-/// The fixed slot before the file name: a status symbol on the name's line, or the optimized output's thumbnail.
+/// The fixed slot before the file name: a status symbol on the name's line, the optimized output's thumbnail,
+/// or a dimmed thumbnail of an already-optimized Skipped file.
 /// The slot overhangs the row's vertical insets, so a thumbnail does not make the row taller than its text.
 /// Decorative: the row's accessibility label already states the status.
 private struct RowLeadingSlot: View {
@@ -247,6 +248,7 @@ private struct RowLeadingSlot: View {
     private static let height: CGFloat = 40
     /// How far the slot extends into the row's top and bottom insets.
     private static let overhang: CGFloat = 4
+    private static let skippedOpacity: Double = 0.5
 
     var body: some View {
         // Color.clear keeps the slot in the layout while the thumbnail loads. An empty
@@ -276,20 +278,29 @@ private struct RowLeadingSlot: View {
             }
         case .failed:
             symbol("exclamationmark.triangle", .orange)
+        case .skipped where thumbnail != nil:
+            // Dimmed: the file was left unchanged, unlike an Optimized output.
+            thumbnailImage.opacity(Self.skippedOpacity)
         case .skipped, .cancelled:
             onNameLine(Image(systemName: "circle.fill").font(.system(size: 6)).foregroundStyle(.tertiary))
         case .optimized:
-            if let thumbnail {
-                Image(nsImage: thumbnail)
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .clipShape(RoundedRectangle(cornerRadius: 4))
-                    .frame(maxHeight: .infinity)
+            if thumbnail != nil {
+                thumbnailImage
             } else if loadedURL != nil || previewURL == nil {
                 symbol("info.circle", .gray)
                     .help(Text("File no longer available",
                                comment: "Tooltip on a file list row whose output file is missing or has no preview."))
             }
+        }
+    }
+
+    @ViewBuilder private var thumbnailImage: some View {
+        if let thumbnail {
+            Image(nsImage: thumbnail)
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .clipShape(RoundedRectangle(cornerRadius: 4))
+                .frame(maxHeight: .infinity)
         }
     }
 

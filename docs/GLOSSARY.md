@@ -44,5 +44,5 @@ Use these terms in code and in documentation. [Architecture](architecture.md) te
 | Skipped | The app did not change the image on purpose. Export can still write an unchanged copy. |
 | Failed | An error stopped the item. |
 | Cancelled | A cancellation stopped an unfinished item. |
-| Preview | A small thumbnail of an Optimized item's committed output, shown in its file list row. It is not Quick Look, which opens a selected file in a separate panel. |
+| Preview | A small thumbnail of an Optimized item's committed output, shown in its file list row. An item Skipped as already optimized shows a dimmed thumbnail of its copy or source. It is not Quick Look, which opens a selected file in a separate panel. |
 | Savings | Original size minus output size, in bytes and in percent. Negative savings mean the file got larger. |

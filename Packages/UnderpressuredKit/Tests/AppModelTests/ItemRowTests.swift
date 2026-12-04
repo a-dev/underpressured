@@ -38,6 +38,12 @@ import UnderpressuredCore
         #expect(r.previewURL == nil)
     }
 
+    @Test func alreadyOptimizedSkipPreviewsItsCopyOrSource() {
+        let copy = URL(filePath: "/out/a.jpg")
+        #expect(row(.skipped(.alreadyOptimized, notes: [.copiedUnchanged], output: copy)).previewURL == copy)
+        #expect(row(.skipped(.alreadyOptimized, notes: [])).previewURL == URL(filePath: "/tmp/a.jpg"))
+    }
+
     @Test func looseFileHasNoFolderPath() {
         let r = Presentation.row(for: item("/tmp/a.jpg"))
         #expect(r.name == "a.jpg")

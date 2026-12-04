@@ -14,7 +14,7 @@ extension AppModel {
         applyPending()  // the count must not lag behind the throttle
         let activity = processingActivity
         if activity.pendingScans > 0 || activity.pendingAdmissions > 0 {
-            return .confirm(message: String(localized: "Cancel scanning and any remaining images and quit?", bundle: .module, comment: "Quit confirmation while scanning files."))
+            return .confirm(message: String(localized: "quit.intake", defaultValue: "Quit before all images are optimized?", bundle: .module, comment: "Quit confirmation while dropped files and folders are still being added."))
         }
         let count = activity.unfinishedItems
         guard count > 0 else { return .quitNow }

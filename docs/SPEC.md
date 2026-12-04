@@ -21,7 +21,8 @@ The app needs Apple Silicon and macOS 27 or later. The direct-distribution app h
   | Waiting | Clock symbol |
   | Processing | Progress indicator. With Reduce Motion, an ellipsis symbol. The trailing progress indicator is hidden. |
   | Optimized | Thumbnail of the committed output |
-  | Skipped or Cancelled | Gray circle. A skipped Export copy gets no thumbnail. |
+  | Skipped as already optimized with these settings | Thumbnail of the Export copy, or of the source without one, at 50% opacity. Gray circle until it loads or if it has no thumbnail. |
+  | Other Skipped, or Cancelled | Gray circle. Other skipped Export copies get no thumbnail. |
   | Failed | Orange warning symbol |
   | Optimized, but the output is missing or has no thumbnail | Gray info symbol with the tooltip "File no longer available" |
 

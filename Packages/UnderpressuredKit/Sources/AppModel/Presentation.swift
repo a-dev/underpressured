@@ -49,8 +49,8 @@ public struct ItemRow: Sendable, Hashable, Identifiable {
     /// Open or preview the optimized output, skipped copy, or skipped source. Nil otherwise.
     /// The file may no longer exist. See `AppModel.openableURLs`.
     public var openURL: URL?
-    /// The completed output image of an Optimized Item, for the row preview. Nil in every other state,
-    /// including Skipped rows with an output copy.
+    /// The image for the row preview: the committed output of an Optimized Item, or the Export copy
+    /// (else the source) of an Item Skipped as already optimized. Nil in every other state.
     public var previewURL: URL? = nil
     var spokenLabel: String? = nil
 }
@@ -160,6 +160,7 @@ public enum Presentation {
             row.issueText = row.stateText
             row.status = .skipped
             row.openURL = output ?? item.source
+            if reason == .alreadyOptimized { row.previewURL = row.openURL }
             row.detail = notes.reduce(reason.message) { joined($0, $1.message) }
         case .finished(.failed(let reason)):
             row.stateText = String(localized: "Failed", bundle: .module, comment: "Image processing state shown in the result list.")
