@@ -17,6 +17,11 @@ public enum OutcomeFilter: Sendable, Hashable, CaseIterable {
     }
 }
 
+/// The list's view of an Item's state, without its payload.
+public enum RowStatus: Sendable, Hashable {
+    case waiting, processing, optimized, skipped, failed, cancelled
+}
+
 /// One Item as the list shows it (spec §3.3). Every string is final; views only lay it out.
 public struct ItemRow: Sendable, Hashable, Identifiable {
     public var id: Item.ID
@@ -30,7 +35,8 @@ public struct ItemRow: Sendable, Hashable, Identifiable {
     public var stateText: String
     /// Visible status text for outcomes that need attention.
     public var issueText: String? = nil
-    public var isProcessing: Bool
+    public var status: RowStatus
+    public var isProcessing: Bool { status == .processing }
     /// "4.2 MB → 1.1 MB", or nil before the Item is Optimized.
     public var sizesText: String?
     /// "−74%" for Savings, "+18%" for growth, "0%" if it rounds to nothing; nil before Optimized.
@@ -43,6 +49,9 @@ public struct ItemRow: Sendable, Hashable, Identifiable {
     /// Open or preview the optimized output, skipped copy, or skipped source. Nil otherwise.
     /// The file may no longer exist. See `AppModel.openableURLs`.
     public var openURL: URL?
+    /// The completed output image of an Optimized Item, for the row preview. Nil in every other state,
+    /// including Skipped rows with an output copy.
+    public var previewURL: URL? = nil
     var spokenLabel: String? = nil
 }
 
@@ -123,17 +132,19 @@ public enum Presentation {
     public static func row(for item: Item) -> ItemRow {
         var row = ItemRow(
             id: item.id, name: item.source.lastPathComponent, folderPath: folderPath(of: item),
-            stateText: "", isProcessing: false, sizesText: nil, savingsText: nil, isGrowth: false,
+            stateText: "", status: .waiting, sizesText: nil, savingsText: nil, isGrowth: false,
             detail: nil, openURL: nil)
         switch item.state {
         case .waiting:
             row.stateText = String(localized: "Waiting", bundle: .module, comment: "Image processing state shown in the result list.")
         case .processing:
             row.stateText = String(localized: "Processing", bundle: .module, comment: "Image processing state shown in the result list.")
-            row.isProcessing = true
+            row.status = .processing
         case .finished(.optimized(let savings, let notes, let output)):
             row.stateText = String(localized: "Optimized", bundle: .module, comment: "Image processing state shown in the result list.")
+            row.status = .optimized
             row.openURL = output
+            row.previewURL = output
             let outputExtension = output.pathExtension
             if !outputExtension.isEmpty,
                outputExtension.lowercased() != item.source.pathExtension.lowercased() {
@@ -147,15 +158,18 @@ public enum Presentation {
         case .finished(.skipped(let reason, let notes, let output)):
             row.stateText = String(localized: "Skipped", bundle: .module, comment: "Image processing state shown in the result list.")
             row.issueText = row.stateText
+            row.status = .skipped
             row.openURL = output ?? item.source
             row.detail = notes.reduce(reason.message) { joined($0, $1.message) }
         case .finished(.failed(let reason)):
             row.stateText = String(localized: "Failed", bundle: .module, comment: "Image processing state shown in the result list.")
             row.issueText = row.stateText
+            row.status = .failed
             row.detail = reason.message
         case .finished(.cancelled):
             row.stateText = String(localized: "Cancelled", bundle: .module, comment: "Image processing state shown in the result list.")
             row.issueText = row.stateText
+            row.status = .cancelled
         }
         row.spokenLabel = AccessibilityText.row(item: item, state: row.stateText, folderPath: row.folderPath)
         if row.convertedExtension != nil, let output = row.openURL, let speech = row.spokenLabel {
