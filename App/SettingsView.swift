@@ -28,6 +28,8 @@ struct GeneralSettingsView: View {
     @EnvironmentObject private var updates: DirectUpdater
     #endif
     @AppStorage(UserNotifier.enabledKey) private var notificationsEnabled = true
+    @AppStorage(AppPreferences.showsRowPreviews.key)
+    private var showsRowPreviews = AppPreferences.showsRowPreviews.defaultValue
     @AppStorage(AppPreferences.bouncesDockOnFinish.key)
     private var bouncesDockOnFinish = AppPreferences.bouncesDockOnFinish.defaultValue
     @AppStorage(AppPreferences.notifiesOnlyInBackground.key)
@@ -77,6 +79,14 @@ struct GeneralSettingsView: View {
                         .foregroundStyle(.secondary)
                     Button("Allow Notifications…") { notifier.requestPermission() }
                 }
+            }
+            Section {
+                Toggle(isOn: $showsRowPreviews) {
+                    Text("Show previews in the file list",
+                         comment: "Settings toggle: show a thumbnail or status symbol at the start of each file list row.")
+                }
+            } header: {
+                Text("File List", comment: "Settings section header for options about the list of processed files.")
             }
             Section("Presets") {
                 LabeledContent {

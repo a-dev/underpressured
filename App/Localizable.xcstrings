@@ -1432,6 +1432,28 @@
         }
       }
     },
+    "File List" : {
+      "comment" : "Settings section header for options about the list of processed files.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File List"
+          }
+        }
+      }
+    },
+    "File no longer available" : {
+      "comment" : "Tooltip on a file list row whose output file is missing or has no preview.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File no longer available"
+          }
+        }
+      }
+    },
     "Forget Folder" : {
       "comment" : "App interface label or action. Match the platform terminology and keep action verbs concise.",
       "localizations" : {
@@ -3039,6 +3061,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在 Finder 中显示"
+          }
+        }
+      }
+    },
+    "Show previews in the file list" : {
+      "comment" : "Settings toggle: show a thumbnail or status symbol at the start of each file list row.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show previews in the file list"
           }
         }
       }

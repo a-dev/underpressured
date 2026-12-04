@@ -1,5 +1,6 @@
 import AppKit
 import AppModel
+import MacPlatform
 import QuickLook
 import QuickLookUI
 import SwiftUI
@@ -17,6 +18,8 @@ struct ItemListView: View {
     @State private var arrowForwarder: Any?
     @FocusState private var isFocused: Bool
     @State private var focusAnchor = NSView()
+    @AppStorage(AppPreferences.showsRowPreviews.key)
+    private var showsPreviews = AppPreferences.showsRowPreviews.defaultValue
 
     private var previewURLs: [URL] { model.openableURLs(for: model.selection) }
 
@@ -26,7 +29,7 @@ struct ItemListView: View {
             ForEach(model.sections) { section in
                 Section {
                     ForEach(section.rows) { row in
-                        ItemRowView(row: row, isOpenable: row.openURL.map(availableURLs.contains) ?? false,
+                        ItemRowView(row: row, showsPreview: showsPreviews, isOpenable: row.openURL.map(availableURLs.contains) ?? false,
                                     open: { open([row.id]) }, quickLook: { previewRow(row.id) },
                                     reveal: { reveal([row.id]) })
                             .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
@@ -161,6 +164,7 @@ private struct SectionHeaderView: View {
 
 private struct ItemRowView: View {
     let row: ItemRow
+    let showsPreview: Bool
     let isOpenable: Bool
     let open: () -> Void
     let quickLook: () -> Void
@@ -178,7 +182,10 @@ private struct ItemRowView: View {
     }
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
+        HStack(alignment: showsPreview ? .center : .firstTextBaseline, spacing: 12) {
+            if showsPreview {
+                RowLeadingSlot(status: row.status, previewURL: row.previewURL)
+            }
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 4) {
                     Text(verbatim: FileText.name(row.name)).lineLimit(1).truncationMode(.middle)
@@ -197,7 +204,7 @@ private struct ItemRowView: View {
             }
             Spacer(minLength: 8)
             HStack(spacing: 6) {
-                if row.isProcessing {
+                if row.isProcessing && !showsPreview {
                     if reduceMotion {
                         Image(systemName: "ellipsis.circle").foregroundStyle(secondary)
                     } else {
@@ -222,6 +229,63 @@ private struct ItemRowView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(row.accessibilityLabel)
         .modifier(OpenActions(isOpenable: isOpenable, open: open, quickLook: quickLook, reveal: reveal))
+    }
+}
+
+/// The fixed 44 pt slot before the file name: a status symbol, or the optimized output's thumbnail.
+/// Decorative: the row's accessibility label already states the status.
+private struct RowLeadingSlot: View {
+    let status: RowStatus
+    let previewURL: URL?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var thumbnail: NSImage?
+    @State private var loadedURL: URL?
+
+    private static let side: CGFloat = 44
+
+    var body: some View {
+        content
+            .frame(width: Self.side, height: Self.side)
+            .accessibilityHidden(true)
+            .task(id: previewURL) {
+                thumbnail = nil
+                loadedURL = nil
+                guard let previewURL else { return }
+                thumbnail = await ThumbnailProvider.shared.thumbnail(for: previewURL)
+                loadedURL = previewURL
+            }
+    }
+
+    @ViewBuilder private var content: some View {
+        switch status {
+        case .waiting:
+            symbol("clock", .secondary)
+        case .processing:
+            if reduceMotion {
+                symbol("ellipsis.circle", .secondary)
+            } else {
+                ProgressView().controlSize(.small)
+            }
+        case .failed:
+            symbol("exclamationmark.triangle", .orange)
+        case .skipped, .cancelled:
+            symbol("circle.fill", .gray)
+        case .optimized:
+            if let thumbnail {
+                Image(nsImage: thumbnail)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .clipShape(RoundedRectangle(cornerRadius: 4))
+            } else if loadedURL != nil || previewURL == nil {
+                symbol("info.circle", .gray)
+                    .help(Text("File no longer available",
+                               comment: "Tooltip on a file list row whose output file is missing or has no preview."))
+            }
+        }
+    }
+
+    private func symbol(_ name: String, _ style: some ShapeStyle) -> some View {
+        Image(systemName: name).font(.title3).foregroundStyle(style)
     }
 }
 
