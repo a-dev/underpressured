@@ -42,17 +42,23 @@ public struct Scanner: Sendable {
     ///   - dropped: files and/or folders, in drop order.
     ///   - exportFolder: the Export folder to leave out, if the Destination has one.
     ///   - isActive: whether a source is already Waiting or Processing in the Queue.
+    ///   - isCancelled: polled between filesystem calls. The default reads the current task,
+    ///     which is always false on a Dispatch thread, so callers off a task must pass their own.
     public func scan(
-        _ dropped: [URL], exportFolder: URL? = nil, isActive: (URL) -> Bool = { _ in false }
+        _ dropped: [URL], exportFolder: URL? = nil, isActive: (URL) -> Bool = { _ in false },
+        isCancelled: () -> Bool = { Task.isCancelled }
     ) -> ScanResult {
         withoutActuallyEscaping(isActive) { isActive in
-            var run = Run(
-                files: files, exportPath: exportFolder.map(Self.path), isActive: isActive)
-            for url in dropped {
-                if Task.isCancelled { break }
-                run.scanDropped(url)
+            withoutActuallyEscaping(isCancelled) { isCancelled in
+                var run = Run(
+                    files: files, exportPath: exportFolder.map(Self.path), isActive: isActive,
+                    isCancelled: isCancelled)
+                for url in dropped {
+                    if isCancelled() { break }
+                    run.scanDropped(url)
+                }
+                return ScanResult(items: run.items, ignoredCount: run.ignoredCount, failures: run.failures)
             }
-            return ScanResult(items: run.items, ignoredCount: run.ignoredCount, failures: run.failures)
         }
     }
 
@@ -64,24 +70,29 @@ public struct Scanner: Sendable {
         let files: any FileAccess
         let exportPath: String?
         let isActive: (URL) -> Bool
+        let isCancelled: () -> Bool
         var items: [Item] = []
         var failures: [ScanFailure] = []
         var failedPaths: Set<String> = []
         var ignoredCount = 0
         var seen: Set<SourceIdentity.Key> = []
 
-        init(files: any FileAccess, exportPath: String?, isActive: @escaping (URL) -> Bool) {
+        init(
+            files: any FileAccess, exportPath: String?, isActive: @escaping (URL) -> Bool,
+            isCancelled: @escaping () -> Bool
+        ) {
             self.files = files
             self.exportPath = exportPath
             self.isActive = isActive
+            self.isCancelled = isCancelled
         }
 
         mutating func scanDropped(_ url: URL) {
-            guard !Task.isCancelled else { return }
+            guard !isCancelled() else { return }
             let attributes: FileAttributes
             do { attributes = try files.attributes(of: url) }
             catch { recordFailure(url, error); return }
-            guard !Task.isCancelled else { return }
+            guard !isCancelled() else { return }
             switch attributes.kind {
             case .symlink:
                 ignoredCount += 1
@@ -98,18 +109,18 @@ public struct Scanner: Sendable {
 
         /// `root` is the dropped folder that all Items found below it record.
         private mutating func scanFolder(_ folder: URL, root: URL) {
-            guard !Task.isCancelled else { return }
+            guard !isCancelled() else { return }
             let children: [URL]
             do { children = try files.contentsOfDirectory(at: folder) }
             catch { recordFailure(folder, error); return }
-            guard !Task.isCancelled else { return }
+            guard !isCancelled() else { return }
             for child in children.sorted(by: Scanner.byName) {
-                guard !Task.isCancelled else { return }
+                guard !isCancelled() else { return }
                 if child.lastPathComponent.hasPrefix(".") { continue }
                 let attributes: FileAttributes
                 do { attributes = try files.attributes(of: child) }
                 catch { recordFailure(child, error); continue }
-                guard !Task.isCancelled else { return }
+                guard !isCancelled() else { return }
                 if attributes.isHidden { continue }
                 switch attributes.kind {
                 case .symlink:
@@ -124,17 +135,17 @@ public struct Scanner: Sendable {
         }
 
         private mutating func recordFailure(_ url: URL, _ error: FileAccessError) {
-            guard !Task.isCancelled, failedPaths.insert(Scanner.path(url)).inserted else { return }
+            guard !isCancelled(), failedPaths.insert(Scanner.path(url)).inserted else { return }
             failures.append(ScanFailure(url: url, reason: error.failReason))
             PipelineLog.error(source: url, stage: nil, message: "intake.\(error.failReason.diagnosticID)")
         }
 
         private mutating func add(_ url: URL, _ attributes: FileAttributes, root: URL?) {
-            guard !Task.isCancelled else { return }
+            guard !isCancelled() else { return }
             let caseSensitive = (try? files.isCaseSensitiveVolume(at: url)) ?? true
             let identity = SourceIdentity(
                 source: url, attributes: attributes, caseSensitive: caseSensitive)
-            guard !Task.isCancelled, seen.isDisjoint(with: identity.keys) else { return }
+            guard !isCancelled(), seen.isDisjoint(with: identity.keys) else { return }
             seen.formUnion(identity.keys)
             let state: ItemState
             switch attributes.contentType {

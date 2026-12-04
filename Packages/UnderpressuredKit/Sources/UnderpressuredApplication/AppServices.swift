@@ -2,7 +2,8 @@ import UnderpressuredCore
 import Foundation
 
 /// Scans URLs into Items outside the main actor. Tests can supply a closure.
-public typealias Intake = @Sendable (_ dropped: [URL], _ exportFolder: URL?, _ isActive: @Sendable (URL) -> Bool) -> ScanResult
+/// The scan runs on a Dispatch thread, where `Task.isCancelled` is always false; poll `isCancelled` instead.
+public typealias Intake = @Sendable (_ dropped: [URL], _ exportFolder: URL?, _ isCancelled: @Sendable () -> Bool) -> ScanResult
 
 /// Everything remembered across launches (spec §4.4). The Item list is not part of it.
 public struct AppSettings: Sendable, Hashable {

@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 import UnderpressuredCore
 
 /// Coordinates one product Run across serialized scans and queue execution intervals.
@@ -101,10 +102,16 @@ public final class ProcessingSession {
             }
             let intake = intake
             // The scanner blocks on filesystem calls, so it runs outside the cooperative pool.
-            let result = await withCheckedContinuation { continuation in
-                DispatchQueue.global(qos: .userInitiated).async {
-                    continuation.resume(returning: intake(urls, exportFolder, { _ in false }))
+            // That thread has no task, so Cancel reaches the scan through this flag.
+            let cancellation = ScanCancellation()
+            let result = await withTaskCancellationHandler {
+                await withCheckedContinuation { continuation in
+                    DispatchQueue.global(qos: .userInitiated).async {
+                        continuation.resume(returning: intake(urls, exportFolder, { cancellation.isCancelled }))
+                    }
                 }
+            } onCancel: {
+                cancellation.cancel()
             }
             guard scanGeneration == generation, !Task.isCancelled else { return }
             let folders = SiblingOutputFolders.needed(
@@ -190,4 +197,11 @@ public final class ProcessingSession {
         idleOperation?.action = nil
         action()
     }
+}
+
+/// Set when the scan's task is cancelled; read from the scan's Dispatch thread.
+private final class ScanCancellation: Sendable {
+    private let flag = Atomic(false)
+    var isCancelled: Bool { flag.load(ordering: .relaxed) }
+    func cancel() { flag.store(true, ordering: .relaxed) }
 }

@@ -16,8 +16,8 @@ enum AppWiring {
         let queue = Queue(parallelism: PerformanceCores.count(), pipeline: pipeline.itemPipeline)
         return AppModel(
             queue: queue,
-            intake: { urls, exportFolder, isActive in
-                Scanner(files: files).scan(urls, exportFolder: exportFolder, isActive: isActive)
+            intake: { urls, exportFolder, isCancelled in
+                Scanner(files: files).scan(urls, exportFolder: exportFolder, isCancelled: isCancelled)
             },
             settingsStore: UserDefaultsSettingsStore(),
             notifier: UserNotifier(),

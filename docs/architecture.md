@@ -88,6 +88,7 @@ A [Run](GLOSSARY.md#processing) and a queue execution interval are different lif
 Coordination:
 
 - ProcessingSession owns cancellation generations. It ignores scan results that arrive after a cancellation.
+- The scan runs on a Dispatch thread, where `Task.isCancelled` is always false. Cancel reaches it through the `isCancelled` closure that `Intake` receives, and the Scanner stops at its next filesystem call.
 - An exclusive idle reservation locks intake at once. It stays until an explicit release. Quit and update installation use this reservation.
 - AppModel combines row updates into 100 ms intervals. The first event and queue idle apply immediately. At the end of a Run, the final rows apply before the summary or notification.
 
@@ -132,3 +133,4 @@ The `FolderAccess` port asks the user for folder access. [Destination](SPEC.md#f
 - The build stamp includes native sources and dependency inputs. Framework headers go in each module directory.
 - cbindgen makes `rust/up-codecs/include/up_codecs.h`. Commit the header when its API changes.
 - Free jpegli buffers with `upj_buffer_free`. Free Rust buffers with `up_buffer_free`.
+- `up-codecs` must build with `panic = "unwind"`. Its `catch_unwind` guard turns a codec panic into `UP_PANIC`; under `panic = "abort"` the panic would end the app. A `compile_error!` in `lib.rs` refuses an abort build.

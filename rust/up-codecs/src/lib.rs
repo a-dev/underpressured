@@ -1,6 +1,11 @@
 //! C API over oxipng and quantizr. All exported symbols are prefixed `up_`.
 
 use std::panic::{catch_unwind, AssertUnwindSafe};
+
+// `guard` turns panics into UP_PANIC with catch_unwind. Under panic=abort that catch is dead
+// and a codec panic kills the app, so refuse to compile that way.
+#[cfg(panic = "abort")]
+compile_error!("up-codecs must build with panic=unwind: guard() relies on catch_unwind");
 use std::slice;
 
 /// Status codes returned by every `up_*` function.
