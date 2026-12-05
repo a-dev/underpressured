@@ -22,15 +22,41 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-BUNDLE_ID = "app.underpressured.Underpressured.capture"
-DERIVED = ROOT / "build/DerivedData/store-capture"
-APP = DERIVED / "Build/Products/Release/Underpressured.app"
+
+# Three capture builds, each with its own bundle ID so none touches an installed Underpressured.
+#   capture: App Store target without the sandbox, for most shots.
+#   mas:     App Store target with the sandbox, for the folder access panel (12).
+#   direct:  GitHub target with Sparkle, for the Updates section (15).
+VARIANTS = {
+    "capture": dict(scheme="UnderpressuredUpdaterFree", sandbox=False),
+    "mas": dict(scheme="UnderpressuredUpdaterFree", sandbox=True),
+    "direct": dict(scheme="Underpressured", sandbox=False),
+}
+
+
+def variant_paths(name: str) -> tuple[str, Path, Path]:
+    suffix = "" if name == "capture" else f".{name}"
+    derived = ROOT / f"build/DerivedData/store-capture{'-' + name if suffix else ''}"
+    return (f"app.underpressured.Underpressured.capture{suffix}", derived,
+            derived / "Build/Products/Release/Underpressured.app")
+
+
+BUNDLE_ID, DERIVED, APP = variant_paths("capture")
+
+
+def use_variant(name: str) -> None:
+    global BUNDLE_ID, DERIVED, APP
+    BUNDLE_ID, DERIVED, APP = variant_paths(name)
 WORK = ROOT / "build/store/capture-work"
 WINDOWS_TOOL = ROOT / "build/store/windows"
 COLLECTION = ROOT / "tmp/collection"
 PICTURES = Path.home() / "Pictures"
 TRIP = PICTURES / "Trip photos"
 MIXED = PICTURES / "More photos"
+# HEIC copies of three Trip photos, in a folder with the same name so the access panel names "Trip photos".
+# It lives under ~/Pictures so the panel shows Pictures rather than private folders.
+SAMPLES = PICTURES / "Underpressured samples"
+HEIC = SAMPLES / "Trip photos"
 OWNED_MARKER = ".underpressured-capture"
 
 # App language and region for each store locale. The region sets number and date formats.
@@ -60,6 +86,11 @@ SHOTS = [
     "08-filter-failed",
     "09-replace-originals",
     "10-settings-general",
+    "11-export-folder-menu",
+    "12-grant-access",
+    "13-conversion-hint",
+    "14-settings-support",
+    "15-settings-updates",
 ]
 
 
@@ -85,16 +116,34 @@ def defaults(*args: str) -> None:
     run("defaults", *args, check=False)
 
 
-def build() -> None:
-    print("Building the App Store target (Release, capture bundle ID, no sandbox)…", flush=True)
-    run("xcodebuild", "-project", str(ROOT / "Underpressured.xcodeproj"), "-scheme", "UnderpressuredUpdaterFree",
-        "-configuration", "Release", "-derivedDataPath", str(DERIVED),
+def build(name: str) -> None:
+    config = VARIANTS[name]
+    bundle_id, derived, _ = variant_paths(name)
+    print(f"Building {config['scheme']} (Release, {bundle_id}, sandbox {'on' if config['sandbox'] else 'off'})…", flush=True)
+    sandbox = ([f"CODE_SIGN_ENTITLEMENTS={ROOT / 'Config/UpdaterFree.entitlements'}", "ENABLE_APP_SANDBOX=YES"]
+               if config["sandbox"] else
+               [f"CODE_SIGN_ENTITLEMENTS={ROOT / 'scripts/store/capture.entitlements'}",
+                "ENABLE_APP_SANDBOX=NO", "ENABLE_USER_SELECTED_FILES="])
+    run("xcodebuild", "-project", str(ROOT / "Underpressured.xcodeproj"), "-scheme", config["scheme"],
+        "-configuration", "Release", "-derivedDataPath", str(derived),
         "-destination", "platform=macOS,arch=arm64", "-skipPackageUpdates",
         "-disableAutomaticPackageResolution", "-quiet", "build",
-        f"PRODUCT_BUNDLE_IDENTIFIER={BUNDLE_ID}",
-        f"CODE_SIGN_ENTITLEMENTS={ROOT / 'scripts/store/capture.entitlements'}",
-        "ENABLE_APP_SANDBOX=NO", "ENABLE_USER_SELECTED_FILES=",
+        f"PRODUCT_BUNDLE_IDENTIFIER={bundle_id}", *sandbox,
         "CODE_SIGN_IDENTITY=-", "CODE_SIGN_STYLE=Manual")
+    if name == "direct":
+        # With the hardened runtime, library validation rejects Sparkle in an ad-hoc signed app
+        # ("different Team IDs"). Re-sign the capture copy without it.
+        run("codesign", "--force", "--deep", "--sign", "-", str(variant_paths(name)[2]))
+
+
+def dismiss_crash_alerts() -> None:
+    """Close "cannot be opened because of a problem" alerts left by earlier runs: region captures include them."""
+    for _ in range(40):
+        if not any(w["owner"] == "UserNotificationCenter" for w in all_windows()):
+            return
+        run("osascript", "-e", 'tell application "System Events" to tell process "UserNotificationCenter" '
+            'to click button "Ignore" of window 1', check=False)
+        time.sleep(0.3)
 
 
 def build_windows_tool() -> None:
@@ -128,10 +177,17 @@ def prepare_folders() -> None:
         shutil.copy2(image, MIXED / f"photo-{index:02}.jpg")
     # A file with a JPEG name and no image data makes one Failed row for the filter screenshot.
     (MIXED / "damaged.jpg").write_bytes(os.urandom(40_000))
+    if SAMPLES.exists() and not (SAMPLES / OWNED_MARKER).exists():
+        sys.exit(f"{SAMPLES} exists and was not made by this script. Move it away and run again.")
+    if not HEIC.exists():
+        HEIC.mkdir(parents=True)
+        (SAMPLES / OWNED_MARKER).touch()
+        for image in sorted(source.glob("*.jpg"))[:3]:
+            run("sips", "-s", "format", "heic", str(image), "--out", str(HEIC / f"{image.stem}.heic"), capture=True)
 
 
 def cleanup_folders() -> None:
-    for folder in (MIXED, TRIP):
+    for folder in (MIXED, TRIP, SAMPLES):
         if (folder / OWNED_MARKER).exists():
             shutil.rmtree(folder, ignore_errors=True)
 
@@ -179,6 +235,11 @@ def windows() -> list[dict]:
     if pid is None:
         return []
     return json.loads(run(str(WINDOWS_TOOL), str(pid), capture=True) or "[]")
+
+
+def all_windows() -> list[dict]:
+    """Every process: the sandboxed open panel and popup menus are drawn by other processes."""
+    return json.loads(run(str(WINDOWS_TOOL), "0", capture=True) or "[]")
 
 
 def window_by_id(window_id: int) -> dict:
@@ -308,6 +369,12 @@ def capture(window: dict, path: Path) -> None:
     run("screencapture", "-o", "-x", f"-l{window['id']}", str(path))
 
 
+def capture_region(bounds: dict, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    region = f"{round(bounds['x'])},{round(bounds['y'])},{round(bounds['w'])},{round(bounds['h'])}"
+    run("screencapture", "-x", f"-R{region}", str(path))
+
+
 def capture_with_popover(window: dict, path: Path) -> None:
     """Capture the screen under the main window, so the popover shows, with the window's own corner mask."""
     capture(window, path)
@@ -331,7 +398,43 @@ def wait_until_idle(folder: Path, expected_min: int, timeout: float = 120) -> No
     raise RuntimeError(f"Processing did not finish within {timeout} s ({last} files written).")
 
 
+def open_menu(identifier: str) -> subprocess.Popen:
+    """Press a menu button. System Events can wait until the menu closes, so do not wait for it."""
+    script = (f"const p = Application('System Events').processes.whose({{bundleIdentifier: '{BUNDLE_ID}'}})[0];"
+              f"p.windows[0].entireContents().find(e => {{ try {{ return e.attributes.byName('AXIdentifier').value() === '{identifier}'; }} catch (x) {{ return false; }} }}).click();")
+    proc = subprocess.Popen(["osascript", "-l", "JavaScript", "-e", script],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(1.5)
+    return proc
+
+
+def open_settings() -> dict:
+    before = {w["id"] for w in windows()}
+    keystroke(",", "command")
+    time.sleep(1.5)
+    settings = [w for w in windows() if w["id"] not in before and w["layer"] == 0]
+    if not settings:
+        raise RuntimeError("The Settings window did not appear.")
+    return settings[0]
+
+
+def shooter(locale: str, appearance: str, only: set[str], written: list[Path]):
+    out_dir = ROOT / "docs/store/site" / locale / appearance
+    def shot(name: str, window: dict, popover: bool = False) -> None:
+        if only and name not in only:
+            return
+        path = out_dir / f"{name}.png"
+        (capture_with_popover if popover else capture)(window, path)
+        written.append(path)
+        print(f"  {path.relative_to(ROOT)}", flush=True)
+    return shot
+
+
+MAIN_SHOTS = [name for name in SHOTS if name not in ("12-grant-access", "15-settings-updates")]
+
+
 def capture_pass(locale: str, appearance: str, only: set[str]) -> list[Path]:
+    use_variant("capture")
     out_dir = ROOT / "docs/store/site" / locale / appearance
     export = WORK / f"{locale}-{appearance}" / "Optimized"
     shutil.rmtree(export.parent, ignore_errors=True)
@@ -396,14 +499,96 @@ def capture_pass(locale: str, appearance: str, only: set[str]) -> list[Path]:
     shot("09-replace-originals", window)
     click_radio(1)
 
-    if want("10-settings-general"):
-        before = {w["id"] for w in windows()}
-        keystroke(",", "command")
-        time.sleep(1.5)
-        settings = [w for w in windows() if w["id"] not in before and w["layer"] == 0]
-        if not settings:
-            raise RuntimeError("The Settings window did not appear.")
-        shot("10-settings-general", settings[0])
+    if want("11-export-folder-menu"):
+        menu = open_menu("export-folder")
+        shot("11-export-folder-menu", window_by_id(window["id"]), popover=True)
+        key_code(53)
+        menu.kill()
+        time.sleep(0.5)
+
+    # The Web preset keeps the original format, and the app cannot write HEIC, so every row is skipped.
+    if want("13-conversion-hint"):
+        keystroke("2", "command")
+        open_folder(HEIC)
+        time.sleep(4)
+        shot("13-conversion-hint", window)
+        click_identifier("clear-history")
+        keystroke("1", "command")
+
+    if want("10-settings-general") or want("14-settings-support"):
+        settings = open_settings()
+        shot("10-settings-general", settings)
+        jxa("p.windows[0].toolbars[0].buttons[1].click();")
+        time.sleep(1.0)
+        shot("14-settings-support", window_by_id(settings["id"]))
+    quit_app()
+    return written
+
+
+def mas_pass(locale: str, appearance: str, only: set[str]) -> list[Path]:
+    """Shot 12: the sandboxed build asks for the folder of a dropped HEIC file before it writes a JPEG beside it.
+
+    The sandbox keeps preferences in the app container, so the language comes from launch arguments and
+    the window size and destination are set through the UI.
+    """
+    use_variant("mas")
+    written: list[Path] = []
+    shot = shooter(locale, appearance, only, written)
+    language, region = LOCALES[locale]
+    quit_app()
+    run("open", "-a", str(APP), "--args", "-AppleLanguages", f"({language})", "-AppleLocale", region)
+    for _ in range(50):
+        if any(w["layer"] == 0 and w["w"] > 400 for w in windows()):
+            break
+        time.sleep(0.2)
+    focus()
+    resize_window(WINDOW_W, WINDOW_H)
+    keystroke("1", "command")
+    click_radio(0)
+    before = {w["id"] for w in all_windows()}
+    open_folder(sorted(HEIC.glob("*.heic"))[0])
+    panel = None
+    for _ in range(50):
+        new = [w for w in all_windows() if w["id"] not in before and w["layer"] == 0 and w["h"] > 200]
+        if new:
+            panel = new[0]
+            break
+        time.sleep(0.2)
+    if panel is None:
+        raise RuntimeError("The folder access panel did not appear.")
+    time.sleep(1.0)
+    # Icon view and no sidebar, so the panel shows only the sample folder and none of the user's folders.
+    # The panel remembers both. The sidebar is the window's only outline, so toggle it only when it shows.
+    keystroke("1", "command")
+    if jxa("p.windows[0].entireContents().some(e => { try { return e.role() === 'AXOutline'; } catch (x) { return false; } })") == "true":
+        keystroke("s", "command", "control")
+    time.sleep(1.0)
+    panel = next((w for w in all_windows() if w["id"] == panel["id"]), panel)
+    shot("12-grant-access", panel)
+    key_code(53)
+    quit_app()
+    return written
+
+
+def direct_pass(locale: str, appearance: str, only: set[str]) -> list[Path]:
+    """Shot 15: Settings > General in the GitHub build, scrolled to the Updates section."""
+    use_variant("direct")
+    written: list[Path] = []
+    shot = shooter(locale, appearance, only, written)
+    quit_app()
+    reset_settings(locale, WORK / f"{locale}-{appearance}-direct")
+    # Automatic checks on, with a recent check time so Sparkle does not check at launch.
+    defaults("write", BUNDLE_ID, "SUEnableAutomaticChecks", "-bool", "true")
+    defaults("write", BUNDLE_ID, "SUHasLaunchedBefore", "-bool", "true")
+    defaults("write", BUNDLE_ID, "SULastCheckTime", "-date", time.strftime("%Y-%m-%d %H:%M:%S +0000", time.gmtime()))
+    launch()
+    settings = open_settings()
+    jxa("""
+const area = p.windows[0].entireContents().find(e => e.role() === 'AXScrollArea');
+area.scrollBars().find(b => b.orientation() === 'AXVerticalOrientation').value = 1;
+""")
+    time.sleep(1.0)
+    shot("15-settings-updates", window_by_id(settings["id"]))
     quit_app()
     return written
 
@@ -419,9 +604,14 @@ def main() -> None:
     if unknown := only - set(SHOTS):
         parser.error(f"Unknown shots: {', '.join(sorted(unknown))}")
 
-    if not args.skip_build or not APP.exists():
-        build()
+    passes = [(capture_pass, "capture", set(MAIN_SHOTS)), (mas_pass, "mas", {"12-grant-access"}),
+              (direct_pass, "direct", {"15-settings-updates"})]
+    passes = [entry for entry in passes if not only or only & entry[2]]
+    for _, variant, _ in passes:
+        if not args.skip_build or not variant_paths(variant)[2].exists():
+            build(variant)
     build_windows_tool()
+    dismiss_crash_alerts()
     prepare_folders()
     appearances = ["light", "dark"] if args.appearance == "both" else [args.appearance]
     written: list[Path] = []
@@ -429,10 +619,13 @@ def main() -> None:
         for appearance in appearances:
             print(f"{args.locale} {appearance}:", flush=True)
             with system_appearance(appearance == "dark"):
-                written += capture_pass(args.locale, appearance, only)
+                for capture_variant, _, _ in passes:
+                    written += capture_variant(args.locale, appearance, only)
     finally:
-        quit_app()
-        defaults("delete", BUNDLE_ID)
+        for variant in VARIANTS:
+            use_variant(variant)
+            quit_app()
+            defaults("delete", BUNDLE_ID)
         cleanup_folders()
     print(f"Wrote {len(written)} screenshots.")
 

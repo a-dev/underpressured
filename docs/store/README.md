@@ -5,7 +5,7 @@ English (`en-US`) is the source. The other languages are `de-DE`, `es-ES`, `fr-F
 
 | Path | Contents | Edited by |
 | --- | --- | --- |
-| `metadata.md` | Version, copyright, categories, URLs and App Review notes. The same in every language. | Hand |
+| `metadata.md` | Version, copyright, categories, URLs and App Review notes. The same in every language. The upload skips the review notes. | Hand |
 | `<locale>/listing.md` | Name, subtitle, promotional text, description, keywords and What's New. | Hand |
 | `<locale>/captions.md` | Headline and subtitle for each of the 7 store screenshots. | Hand |
 | `screenshots/<locale>/` | The 7 store screenshots, exported from Sketch at 2880×1800. fastlane uploads this folder. | Sketch export |
@@ -52,7 +52,13 @@ python3 scripts/store/capture.py de-DE
 
 The script builds the App Store target in Release with the bundle ID `app.underpressured.Underpressured.capture`, the display name Underpressured and no sandbox.
 So it never reads or changes the settings of an installed Underpressured or of a Debug build, and the Settings window has no Developer section.
-It sets the app language and region, opens sample folders with File › Open, and captures 10 windows in light and then in dark appearance.
+It sets the app language and region, opens sample folders with File › Open, and captures 15 windows in light and then in dark appearance.
+Two more builds cover what the main build can't show:
+
+- `…capture.mas`: the App Store target with the sandbox, for the folder access panel (`12-grant-access`). The sandbox keeps preferences in the app container, so the script sets the language with launch arguments and the window size and destination through the UI.
+- `…capture.direct`: the GitHub target with Sparkle, for the Updates section (`15-settings-updates`). The script re-signs it ad-hoc without the hardened runtime, because library validation rejects the Sparkle framework in an ad-hoc signed app.
+
+The script builds only the variants that the selected shots need.
 Captures are 2x: the main window is 1760×880 px, the size of the window slot in the Sketch frames.
 
 Before the first run:
@@ -65,6 +71,7 @@ What the script changes on your Mac, and undoes:
 - The dark pass switches the macOS appearance to Dark, then switches it back, even if the script fails. Use `--appearance light` to skip it.
 - It reads `~/Pictures/Trip photos`. If the folder is missing, the script copies it from `tmp/collection/Trip photos` and deletes it at the end. If the folder exists with other files, the script stops.
 - It creates `~/Pictures/More photos` with 10 sample photos and one damaged file, and deletes it at the end.
+- It creates `~/Pictures/Underpressured samples/Trip photos` with HEIC copies of three Trip photos, and deletes it at the end. The access panel then shows a folder named Trip photos in icon view, with the sidebar hidden, so it shows none of your own folders.
 - Results go to `build/store/capture-work/`, because every run uses Export Copies. The source photos never change.
 
 Options: `--appearance light|dark|both`, `--skip-build` to reuse the last build, `--only 05-finished,07-missing-output` to keep only some shots (the script still runs every step).
@@ -81,6 +88,11 @@ Options: `--appearance light|dark|both`, `--skip-build` to reuse the last build,
 | `08-filter-failed` | `More photos` with the Failed filter on |
 | `09-replace-originals` | Replace Originals with Move original to Trash |
 | `10-settings-general` | Settings › General: Notifications (Dock bounce, background-only) and File List |
+| `11-export-folder-menu` | Export Copies with the Export folder menu open |
+| `12-grant-access` | Sandboxed build: Balanced JPEG, Replace Originals, one HEIC file opened, and the panel that asks for access to its folder |
+| `13-conversion-hint` | Web preset (Original output) with three HEIC files skipped: "Can't write HEIC yet" |
+| `14-settings-support` | Settings › Support with every link |
+| `15-settings-updates` | GitHub build: Settings › General scrolled to Updates, with automatic checks on |
 
 Known issues:
 
@@ -121,27 +133,26 @@ console.log(JSON.stringify({ ok: true }));
 
 Not run yet. Do these steps when version 1.2.0 is in App Store Connect.
 
-The upload uses [fastlane deliver](https://docs.fastlane.tools/actions/deliver/). It updates the version's text and replaces the screenshots. It does not upload a build or submit for review.
+The upload uses [fastlane deliver](https://docs.fastlane.tools/actions/deliver/). It updates only the public fields of the version: the listing text, URLs, copyright, categories and screenshots. It does not upload a build, change App Review information or the release type, or submit for review.
 
 1. In App Store Connect, create the macOS version from `metadata.md` (1.2.0) and select its build.
-2. Make an App Store Connect API key (Users and Access › Integrations), and save a fastlane key file outside the repository:
+2. Make an App Store Connect API key (Users and Access › Integrations). Make the fastlane key file from it in an ignored or external folder, with mode `0600`. fastlane needs the key text in the `key` field. It does not read a key path from this file.
 
-   ```json
-   { "key_id": "KEYID", "issuer_id": "ISSUER-ID", "key_filepath": "/absolute/path/AuthKey_KEYID.p8" }
+   ```bash
+   umask 077 && python3 -I -c 'import json,sys; json.dump({"key_id": sys.argv[1], "issuer_id": sys.argv[2], "key": open(sys.argv[3]).read()}, open(sys.argv[4], "w"))' KEYID ISSUER-ID /absolute/path/AuthKey_KEYID.p8 /absolute/path/asc-key.json
    ```
 
-3. Keep the review contact files (`first_name.txt`, `last_name.txt`, `email_address.txt`, `phone_number.txt`) in `tmp/app-store/review_information/`. That folder is ignored by git. `generate` copies them into the upload folder.
-4. Check and print the command without uploading:
+3. Check and print the command without uploading:
 
    ```bash
    python3 scripts/store/store.py upload --api-key-json /absolute/path/asc-key.json --dry-run
    ```
 
-5. Upload:
+4. Upload:
 
    ```bash
    python3 scripts/store/store.py upload --api-key-json /absolute/path/asc-key.json
    ```
 
-   Add `--skip-screenshots` to upload text only. The upload stops if `check` finds a problem.
-6. In App Store Connect, check every language, then submit for review there.
+   Add `--skip-screenshots` to upload text only. The upload stops if `check` finds a problem in the text or the store screenshots. The site captures are not uploaded, so they do not stop it.
+5. In App Store Connect, fill in App Review Information: the contact, and the notes from `metadata.md`. Choose the release type. Check every language, then submit for review there.

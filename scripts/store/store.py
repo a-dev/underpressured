@@ -20,7 +20,6 @@ ROOT = Path(__file__).resolve().parents[2]
 STORE = ROOT / "docs/store"
 OUT = ROOT / "build/store/metadata"
 LISTING = STORE / "apple-listing.md"
-REVIEW_CONTACT = ROOT / "tmp/app-store/review_information"
 APP_ID = "app.underpressured.Underpressured"
 
 LOCALES = ["en-US", "de-DE", "es-ES", "fr-FR", "pt-BR", "ja", "zh-Hans", "ar-SA"]
@@ -79,7 +78,7 @@ def png_size(path: Path) -> tuple[int, int] | None:
     return struct.unpack(">II", header[16:24])
 
 
-def check_locale(locale: str, text_only: bool) -> list[str]:
+def check_locale(locale: str, text_only: bool, site: bool) -> list[str]:
     errors: list[str] = []
     folder = STORE / locale
     listing_path, captions_path = folder / "listing.md", folder / "captions.md"
@@ -127,6 +126,8 @@ def check_locale(locale: str, text_only: bool) -> list[str]:
         size = png_size(shots / f"{name}.png")
         if size != MAS_SIZE:
             errors.append(f"{locale}: screenshots/{locale}/{name}.png is {size}, must be {MAS_SIZE[0]}x{MAS_SIZE[1]}")
+    if not site:
+        return errors
     for appearance in ("light", "dark"):
         site = STORE / "site" / locale / appearance
         for name in SITE_SHOTS:
@@ -135,7 +136,7 @@ def check_locale(locale: str, text_only: bool) -> list[str]:
     return errors
 
 
-def check(locales: list[str], text_only: bool) -> int:
+def check(locales: list[str], text_only: bool, site: bool = True) -> int:
     errors: list[str] = []
     metadata = parse(STORE / "metadata.md")
     for field in METADATA_FIELDS:
@@ -144,7 +145,7 @@ def check(locales: list[str], text_only: bool) -> int:
     if len(metadata.get("Review notes", "")) > 4000:
         errors.append("metadata.md: Review notes exceed 4000 characters")
     for locale in locales:
-        errors += check_locale(locale, text_only)
+        errors += check_locale(locale, text_only, site)
     if not text_only and set(locales) == set(LOCALES):
         expected = render_listing()
         if not LISTING.exists() or LISTING.read_text(encoding="utf-8") != expected:
@@ -192,23 +193,13 @@ def generate() -> int:
         (target / "marketing_url.txt").write_text(metadata["Marketing URL"] + "\n")
         (target / "support_url.txt").write_text(metadata["Support URL"] + "\n")
         (target / "privacy_url.txt").write_text(metadata["Privacy policy URL"] + "\n")
-    review = OUT / "review_information"
-    review.mkdir()
-    (review / "notes.txt").write_text(metadata["Review notes"] + "\n", encoding="utf-8")
-    # Contact details are private. They stay in the ignored tmp/ folder and are copied only here.
-    if REVIEW_CONTACT.exists():
-        for name in ("first_name", "last_name", "phone_number", "email_address", "demo_user", "demo_password"):
-            source = REVIEW_CONTACT / f"{name}.txt"
-            if source.exists():
-                shutil.copy2(source, review / source.name)
-    else:
-        print(f"note: {REVIEW_CONTACT.relative_to(ROOT)} is missing, so review contact fields are left out")
     print(f"Wrote {LISTING.relative_to(ROOT)} and {OUT.relative_to(ROOT)}/")
     return 0
 
 
 def upload(api_key_json: Path, skip_screenshots: bool, dry_run: bool) -> int:
-    if check(LOCALES, text_only=skip_screenshots):
+    # fastlane uploads only the store screenshots, so the site captures do not gate the upload.
+    if check(LOCALES, text_only=skip_screenshots, site=False):
         print("Fix the problems above before you upload.")
         return 1
     generate()
@@ -218,7 +209,7 @@ def upload(api_key_json: Path, skip_screenshots: bool, dry_run: bool) -> int:
         "--platform", "osx",
         "--app_identifier", APP_ID,
         "--app_version", version,
-        "--api_key_path", str(api_key_json),
+        "--api_key_path", str(api_key_json.resolve()),
         "--metadata_path", str(OUT),
         "--screenshots_path", str(STORE / "screenshots"),
         "--skip_binary_upload", "true",
@@ -226,7 +217,6 @@ def upload(api_key_json: Path, skip_screenshots: bool, dry_run: bool) -> int:
         "--overwrite_screenshots", "true",
         "--skip_screenshots", str(skip_screenshots).lower(),
         "--submit_for_review", "false",
-        "--automatic_release", "false",
         "--run_precheck_before_submit", "false",
         "--force", "true",
     ]
@@ -234,7 +224,8 @@ def upload(api_key_json: Path, skip_screenshots: bool, dry_run: bool) -> int:
     if dry_run:
         print("Dry run: nothing was uploaded.")
         return 0
-    return subprocess.call(command, cwd=ROOT)
+    # deliver asks to set itself up unless its working folder has a metadata/ folder.
+    return subprocess.call(command, cwd=OUT.parent)
 
 
 def main() -> int:
