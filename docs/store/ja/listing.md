@@ -6,11 +6,11 @@ Underpressured
 
 ## Subtitle
 
-画像を一括で圧縮・リサイズ
+画像を一括で圧縮・変換・リサイズ
 
 ## Promotional text
 
-フォルダ内の画像をまとめて圧縮・リサイズ。プリセットを選べば、ファイルごとのプレビューと、どれだけ小さくなったかがひと目でわかります。処理はすべてMacの中で完結します。
+フォルダ内の画像をまとめて圧縮・リサイズ。HEIC、WebP、AVIFはJPEGやPNGに変換できます。無料のオープンソースで、処理はすべてMacの中で完結します。
 
 ## Description
 
@@ -63,7 +63,7 @@ UnderpressuredはMITライセンスの無料オープンソースアプリです
 
 ## Keywords
 
-jpeg,png,heic,webp,avif,jxl,最適化,軽量化,変換,写真,スクショ,ロスレス
+jpeg,jpg,png,heic,webp,avif,jxl,最適化,軽量化,容量削減,写真,スクショ,ロスレス,exif
 
 ## What's New
 

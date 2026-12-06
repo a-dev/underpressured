@@ -6,11 +6,11 @@ Underpressured
 
 ## Subtitle
 
-Comprime y escala imágenes
+Comprime y convierte imágenes
 
 ## Promotional text
 
-Comprime y redimensiona una carpeta entera de imágenes a la vez. Elige un preajuste y revisa cada archivo: su vista previa y cuánto ha bajado de peso. Todo en tu Mac.
+Comprime y redimensiona una carpeta entera de imágenes a la vez, o pasa HEIC, WebP y AVIF a JPEG o PNG. Gratis y de código abierto. Todo en tu Mac.
 
 ## Description
 
@@ -63,7 +63,7 @@ Underpressured es gratuita y de código abierto con licencia MIT.
 
 ## Keywords
 
-jpeg,png,heic,webp,avif,jxl,optimizar,reducir,tamaño,lote,convertir,foto,web,captura,sin pérdida
+jpeg,jpg,png,heic,webp,avif,jxl,redimensionar,compresor,optimizar,lote,foto,exif,captura,sin pérdida
 
 ## What's New
 

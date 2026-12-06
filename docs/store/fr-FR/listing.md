@@ -6,11 +6,11 @@ Underpressured
 
 ## Subtitle
 
-Compressez et redimensionnez
+Compressez et convertissez
 
 ## Promotional text
 
-Compressez et redimensionnez un dossier d’images d’un coup. Choisissez un préréglage, puis voyez chaque aperçu et combien le fichier a maigri. Tout reste sur votre Mac.
+Compressez et redimensionnez un dossier d’images d’un coup, ou convertissez HEIC, WebP et AVIF en JPEG ou PNG. Gratuit et open source. Tout reste sur votre Mac.
 
 ## Description
 
@@ -63,7 +63,7 @@ Underpressured est gratuit et open source, sous licence MIT.
 
 ## Keywords
 
-jpeg,png,heic,webp,avif,jxl,optimiser,réduire,taille,lot,convertir,photo,web,capture,sans perte
+jpeg,jpg,png,heic,webp,avif,jxl,redimensionner,compresseur,image,optimiser,lot,photo,exif,sans perte
 
 ## What's New
 

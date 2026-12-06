@@ -20,15 +20,15 @@ PHOTO_AND_VIDEO
 
 ## Marketing URL
 
-https://underpressured.app/
+https://underpressured.app
 
 ## Support URL
 
-https://underpressured.app/support/
+https://underpressured.app/support
 
 ## Privacy policy URL
 
-https://underpressured.app/privacy/
+https://underpressured.app/privacy
 
 ## Review notes
 

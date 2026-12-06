@@ -14,18 +14,18 @@ Underpressured
 
 ### Subtitle
 
-26 of 30 characters
+25 of 30 characters
 
 ```text
-Compress and resize images
+Compress & convert images
 ```
 
 ### Promotional text
 
-153 of 170 characters
+146 of 170 characters
 
 ```text
-Compress and resize a whole folder of images at once. Pick a preset, then check each file's preview and how much smaller it got. It all runs on your Mac.
+Compress and resize a whole folder of images at once, or turn HEIC, WebP and AVIF into JPEG or PNG. Free and open source. It all runs on your Mac.
 ```
 
 ### Description
@@ -83,10 +83,10 @@ Underpressured is free and open source under the MIT license.
 
 ### Keywords
 
-98 of 100 characters
+96 of 100 characters
 
 ```text
-jpeg,png,heic,webp,avif,jxl,optimizer,shrink,file size,batch,convert,photo,web,screenshot,lossless
+jpeg,jpg,png,heic,webp,avif,jxl,resize,compressor,file size,batch,photo,exif,screenshot,lossless
 ```
 
 ### What's New
@@ -121,15 +121,15 @@ Underpressured
 30 of 30 characters
 
 ```text
-Bilder komprimieren, skalieren
+Bilder komprimieren, umwandeln
 ```
 
 ### Promotional text
 
-158 of 170 characters
+164 of 170 characters
 
 ```text
-Ganze Bilderordner auf einmal komprimieren und skalieren. Voreinstellung wählen, dann für jede Datei Vorschau und Ersparnis sehen. Alles läuft auf deinem Mac.
+Ganze Bilderordner auf einmal komprimieren und skalieren oder HEIC, WebP und AVIF in JPEG oder PNG umwandeln. Kostenlos und Open Source. Alles läuft auf deinem Mac.
 ```
 
 ### Description
@@ -187,10 +187,10 @@ Underpressured ist kostenlos und Open Source unter der MIT-Lizenz.
 
 ### Keywords
 
-97 of 100 characters
+98 of 100 characters
 
 ```text
-jpeg,png,heic,webp,avif,jxl,optimieren,verkleinern,dateigröße,stapel,konvertieren,web,verlustfrei
+jpeg,jpg,png,heic,webp,avif,jxl,skalieren,optimieren,dateigröße,konvertieren,foto,exif,verlustfrei
 ```
 
 ### What's New
@@ -222,18 +222,18 @@ Underpressured
 
 ### Subtitle
 
-26 of 30 characters
+29 of 30 characters
 
 ```text
-Comprime y escala imágenes
+Comprime y convierte imágenes
 ```
 
 ### Promotional text
 
-166 of 170 characters
+147 of 170 characters
 
 ```text
-Comprime y redimensiona una carpeta entera de imágenes a la vez. Elige un preajuste y revisa cada archivo: su vista previa y cuánto ha bajado de peso. Todo en tu Mac.
+Comprime y redimensiona una carpeta entera de imágenes a la vez, o pasa HEIC, WebP y AVIF a JPEG o PNG. Gratis y de código abierto. Todo en tu Mac.
 ```
 
 ### Description
@@ -291,10 +291,10 @@ Underpressured es gratuita y de código abierto con licencia MIT.
 
 ### Keywords
 
-96 of 100 characters
+100 of 100 characters
 
 ```text
-jpeg,png,heic,webp,avif,jxl,optimizar,reducir,tamaño,lote,convertir,foto,web,captura,sin pérdida
+jpeg,jpg,png,heic,webp,avif,jxl,redimensionar,compresor,optimizar,lote,foto,exif,captura,sin pérdida
 ```
 
 ### What's New
@@ -326,18 +326,18 @@ Underpressured
 
 ### Subtitle
 
-28 of 30 characters
+26 of 30 characters
 
 ```text
-Compressez et redimensionnez
+Compressez et convertissez
 ```
 
 ### Promotional text
 
-168 of 170 characters
+160 of 170 characters
 
 ```text
-Compressez et redimensionnez un dossier d’images d’un coup. Choisissez un préréglage, puis voyez chaque aperçu et combien le fichier a maigri. Tout reste sur votre Mac.
+Compressez et redimensionnez un dossier d’images d’un coup, ou convertissez HEIC, WebP et AVIF en JPEG ou PNG. Gratuit et open source. Tout reste sur votre Mac.
 ```
 
 ### Description
@@ -395,10 +395,10 @@ Underpressured est gratuit et open source, sous licence MIT.
 
 ### Keywords
 
-95 of 100 characters
+100 of 100 characters
 
 ```text
-jpeg,png,heic,webp,avif,jxl,optimiser,réduire,taille,lot,convertir,photo,web,capture,sans perte
+jpeg,jpg,png,heic,webp,avif,jxl,redimensionner,compresseur,image,optimiser,lot,photo,exif,sans perte
 ```
 
 ### What's New
@@ -430,18 +430,18 @@ Underpressured
 
 ### Subtitle
 
-29 of 30 characters
+27 of 30 characters
 
 ```text
-Comprima e redimensione fotos
+Comprima e converta imagens
 ```
 
 ### Promotional text
 
-167 of 170 characters
+156 of 170 characters
 
 ```text
-Comprima e redimensione uma pasta inteira de imagens de uma vez. Escolha uma predefinição e veja a pré-visualização de cada arquivo e quanto encolheu. Tudo no seu Mac.
+Comprima e redimensione uma pasta inteira de imagens de uma vez, ou converta HEIC, WebP e AVIF em JPEG ou PNG. Gratuito e de código aberto. Tudo no seu Mac.
 ```
 
 ### Description
@@ -499,10 +499,10 @@ O Underpressured é gratuito e de código aberto, com licença MIT.
 
 ### Keywords
 
-95 of 100 characters
+99 of 100 characters
 
 ```text
-jpeg,png,heic,webp,avif,jxl,otimizar,reduzir,tamanho,lote,converter,foto,web,captura,sem perdas
+jpeg,jpg,png,heic,webp,avif,jxl,redimensionar,compressor,otimizar,lote,foto,exif,captura,sem perdas
 ```
 
 ### What's New
@@ -534,18 +534,18 @@ Underpressured
 
 ### Subtitle
 
-13 of 30 characters
+16 of 30 characters
 
 ```text
-画像を一括で圧縮・リサイズ
+画像を一括で圧縮・変換・リサイズ
 ```
 
 ### Promotional text
 
-85 of 170 characters
+82 of 170 characters
 
 ```text
-フォルダ内の画像をまとめて圧縮・リサイズ。プリセットを選べば、ファイルごとのプレビューと、どれだけ小さくなったかがひと目でわかります。処理はすべてMacの中で完結します。
+フォルダ内の画像をまとめて圧縮・リサイズ。HEIC、WebP、AVIFはJPEGやPNGに変換できます。無料のオープンソースで、処理はすべてMacの中で完結します。
 ```
 
 ### Description
@@ -603,10 +603,10 @@ UnderpressuredはMITライセンスの無料オープンソースアプリです
 
 ### Keywords
 
-51 of 100 characters
+62 of 100 characters
 
 ```text
-jpeg,png,heic,webp,avif,jxl,最適化,軽量化,変換,写真,スクショ,ロスレス
+jpeg,jpg,png,heic,webp,avif,jxl,最適化,軽量化,容量削減,写真,スクショ,ロスレス,exif
 ```
 
 ### What's New
@@ -638,18 +638,18 @@ Underpressured
 
 ### Subtitle
 
-11 of 30 characters
+14 of 30 characters
 
 ```text
-批量压缩和调整图像大小
+批量压缩、转换和调整图像大小
 ```
 
 ### Promotional text
 
-61 of 170 characters
+76 of 170 characters
 
 ```text
-一次压缩整个文件夹的图像并调整大小。选好预设，就能查看每个文件的预览，以及它缩小了多少。所有处理都在你的 Mac 上完成。
+一次压缩整个文件夹的图像并调整大小，也能把 HEIC、WebP 和 AVIF 转换为 JPEG 或 PNG。免费开源，所有处理都在你的 Mac 上完成。
 ```
 
 ### Description
@@ -707,10 +707,10 @@ Underpressured 免费开源，采用 MIT 许可证。
 
 ### Keywords
 
-50 of 100 characters
+63 of 100 characters
 
 ```text
-jpeg,png,heic,webp,avif,jxl,优化,压缩图片,缩小,转换,照片,截图,无损
+jpeg,jpg,png,heic,webp,avif,jxl,优化,压缩图片,缩小,照片,截图,无损,exif,元数据,图片
 ```
 
 ### What's New
@@ -745,15 +745,15 @@ Underpressured
 22 of 30 characters
 
 ```text
-ضغط الصور وتغيير حجمها
+ضغط الصور وتحويل صيغها
 ```
 
 ### Promotional text
 
-135 of 170 characters
+141 of 170 characters
 
 ```text
-اضغط مجلدًا كاملًا من الصور وغيّر حجمها دفعة واحدة. اختر إعدادًا مسبقًا، ثم راجع معاينة كل ملف وكم صغُر حجمه. كل ذلك يجري على جهاز Mac.
+اضغط مجلدًا كاملًا من الصور وغيّر حجمها دفعة واحدة، أو حوّل HEIC وWebP وAVIF إلى JPEG أو PNG. مجاني ومفتوح المصدر، وكل ذلك يجري على جهاز Mac.
 ```
 
 ### Description
@@ -811,10 +811,10 @@ Underpressured
 
 ### Keywords
 
-62 of 100 characters
+82 of 100 characters
 
 ```text
-jpeg,png,heic,webp,avif,jxl,تحسين,تصغير,دفعة,تحويل,ويب,دون فقد
+jpeg,jpg,png,heic,webp,avif,jxl,تحسين,تصغير,تغيير الحجم,ضاغط,دفعة,exif,ويب,دون فقد
 ```
 
 ### What's New

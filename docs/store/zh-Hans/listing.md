@@ -6,11 +6,11 @@ Underpressured
 
 ## Subtitle
 
-批量压缩和调整图像大小
+批量压缩、转换和调整图像大小
 
 ## Promotional text
 
-一次压缩整个文件夹的图像并调整大小。选好预设，就能查看每个文件的预览，以及它缩小了多少。所有处理都在你的 Mac 上完成。
+一次压缩整个文件夹的图像并调整大小，也能把 HEIC、WebP 和 AVIF 转换为 JPEG 或 PNG。免费开源，所有处理都在你的 Mac 上完成。
 
 ## Description
 
@@ -63,7 +63,7 @@ Underpressured 免费开源，采用 MIT 许可证。
 
 ## Keywords
 
-jpeg,png,heic,webp,avif,jxl,优化,压缩图片,缩小,转换,照片,截图,无损
+jpeg,jpg,png,heic,webp,avif,jxl,优化,压缩图片,缩小,照片,截图,无损,exif,元数据,图片
 
 ## What's New
 

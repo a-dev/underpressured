@@ -6,11 +6,11 @@ Underpressured
 
 ## Subtitle
 
-Bilder komprimieren, skalieren
+Bilder komprimieren, umwandeln
 
 ## Promotional text
 
-Ganze Bilderordner auf einmal komprimieren und skalieren. Voreinstellung wählen, dann für jede Datei Vorschau und Ersparnis sehen. Alles läuft auf deinem Mac.
+Ganze Bilderordner auf einmal komprimieren und skalieren oder HEIC, WebP und AVIF in JPEG oder PNG umwandeln. Kostenlos und Open Source. Alles läuft auf deinem Mac.
 
 ## Description
 
@@ -63,7 +63,7 @@ Underpressured ist kostenlos und Open Source unter der MIT-Lizenz.
 
 ## Keywords
 
-jpeg,png,heic,webp,avif,jxl,optimieren,verkleinern,dateigröße,stapel,konvertieren,web,verlustfrei
+jpeg,jpg,png,heic,webp,avif,jxl,skalieren,optimieren,dateigröße,konvertieren,foto,exif,verlustfrei
 
 ## What's New
 

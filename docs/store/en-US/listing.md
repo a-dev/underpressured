@@ -6,11 +6,11 @@ Underpressured
 
 ## Subtitle
 
-Compress and resize images
+Compress & convert images
 
 ## Promotional text
 
-Compress and resize a whole folder of images at once. Pick a preset, then check each file's preview and how much smaller it got. It all runs on your Mac.
+Compress and resize a whole folder of images at once, or turn HEIC, WebP and AVIF into JPEG or PNG. Free and open source. It all runs on your Mac.
 
 ## Description
 
@@ -63,7 +63,7 @@ Underpressured is free and open source under the MIT license.
 
 ## Keywords
 
-jpeg,png,heic,webp,avif,jxl,optimizer,shrink,file size,batch,convert,photo,web,screenshot,lossless
+jpeg,jpg,png,heic,webp,avif,jxl,resize,compressor,file size,batch,photo,exif,screenshot,lossless
 
 ## What's New
 
